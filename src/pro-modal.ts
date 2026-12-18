@@ -60,7 +60,7 @@ export class VideoNotesProModal extends Modal {
 		} else {
 			contentEl.createEl("p", {
 				cls: "vn-pro-lede",
-				text: "购买方式：支付宝扫码付款（¥20 一次性买断），付款后由作者人工发放授权码；一个授权码可以长期使用，不绑定设备。",
+				text: "购买方式：支付宝扫码付款（¥20 一次性买断）。付款时请在转账备注中填写你的邮箱，作者核对到账后会把授权码发送到该邮箱；售后也请直接回复邮件。授权码长期有效、不绑定设备。",
 			});
 			if (PRO_PURCHASE_URL) {
 				const link = contentEl.createEl("a", {
@@ -94,9 +94,9 @@ export class VideoNotesProModal extends Modal {
 			const steps = paymentText.createEl("ol");
 			for (const line of [
 				`用支付宝「扫一扫」扫描收款码，确认付款 ¥${PRO_PRICE_CNY}。`,
-				"保留付款成功截图，并记下你的支付宝昵称。",
-				"把付款截图、支付宝昵称和付款时间发给作者（请通过你获取本插件的渠道联系作者）。",
-				"作者确认后回复 VNPRO1 授权码；把授权码粘贴到下方并验证。",
+				"在付款的「备注」中填写你的邮箱（用于接收授权码）。",
+				"作者核对到账后，会把 VNPRO1 授权码发送到该邮箱；售后也请直接回复邮件。",
+				"收到授权码后，把它粘贴到下方并验证。",
 			]) {
 				steps.createEl("li", { text: line });
 			}

@@ -32,9 +32,9 @@
 
 ## 还需要账号持有人执行
 
-1. **GitHub**：作者已提供用户名 `leeruolin`。截至 2026-12-19，该账号还没有公开仓库，
-   请登录 GitHub 新建公开空仓库 `video-notes-obsidian`（不要初始化 README），然后在本机授权
-   GitHub 推送（`gh auth login` 或配置 SSH / HTTPS 凭据）；之后推送 `main` 和 tag `1.9.0`。
+1. **GitHub**：公开仓库 `https://github.com/leeruolin/video-notes-obsidian` 已建立
+   （2026-12-19 确认 `private=false`、`size=0`、尚无分支）。本机还没有 GitHub 推送凭据；
+   请在本机执行 `gh auth login` 或配置 SSH / HTTPS 凭据后，推送 `main` 和 tag `1.9.0`。
 2. 确认 `.github/workflows/release.yml` 在 GitHub Actions 成功运行，并检查 Release 附件
    是否正好是 `main.js`、`manifest.json`、`styles.css`。
 3. **Obsidian Community**：用 Obsidian 账号登录 <https://community.obsidian.md>，
@@ -42,13 +42,12 @@
 4. **收款渠道和购买方式**：已配置作者的**支付宝**收款码（¥20，收款方 `林sir(**林)`），
    不走爱发电。源图位于 `docs/alipay-qr.jpg`，插件通过 `src/pro-payment.ts` 内嵌 data URL
    显示，`src/pro-config.json` 中 `paymentPayee` 为收款方说明。
-   付款流程：在 Pro 授权窗口扫码付款 ¥20 → 保留付款截图、支付宝昵称和付款时间，发给作者 →
-   作者用 `scripts/license.mjs` 生成 VNPRO1 码并人工发出。
-   **仍需作者补充售后联系方式**（微信号、邮箱或 GitHub Issues 等），并写入 README 和 Pro 购买窗口；
-   在确认能实际交付授权码、仓库公开可访问前，不要对外声称已可购买。
+   付款流程：在 Pro 授权窗口扫码付款 ¥20，**付款时在「备注」中填写接收授权码的邮箱** →
+   作者核对到账后，用 `scripts/license.mjs` 生成 VNPRO1 码并发送到该邮箱；售后通过邮件回复。
+   邮箱由买家在转账时提供，插件不读取、不保存该邮箱。
 5. **授权码交付**：每笔订单成功后在作者本机运行
-   `node scripts/license.mjs issue --order <订单号> --buyer <称呼>`，把生成的 `VNPRO1...`
-   码私信发给买家。买家在 **设置 → 视频旁注 Pro → 输入 Pro 授权码** 粘贴并保存。
+   `node scripts/license.mjs issue --order <支付宝交易号> --buyer <称呼>`，把生成的 `VNPRO1...`
+   码发送到买家付款备注中的邮箱。买家在 **设置 → 视频旁注 Pro → 输入 Pro 授权码** 粘贴并保存。
    插件离线校验，不发任何激活请求。脚本和授权码生成私钥能力不放进 Release 附件。
 6. **目录标签**：选择 **Optional payments**，README 已写明 ¥20 买断、免费范围与 Pro 范围。
 
@@ -61,8 +60,8 @@
   AI 笔记工具、阶段学习计划）。
 - 授权方式是离线 VNPRO1 码；这是开源插件里的付费解锁门槛，**不是强 DRM**。
   授权不绑定设备，插件不上传授权码。算法在源码中公开，买家应知悉这一点。
-- 使用**支付宝**收款并人工发货，不走爱发电。收款码已嵌入插件；GitHub 仓库公开可访问性、
-  售后联系方式、账号登录授权及 Obsidian Community 提交尚未确认，
+- 使用**支付宝**收款，买家在转账备注中留邮箱，作者核对到账后发授权码到该邮箱，售后通过邮件联系。
+  收款码已嵌入插件；GitHub 仓库已公开但仍是空仓库，账号登录授权及 Obsidian Community 提交尚未完成，
   因此**尚未提交 Obsidian Community，也尚未正式开卖**。
 
 ## 提交后的维护
