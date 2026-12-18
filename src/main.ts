@@ -1920,7 +1920,7 @@ class VideoNotesSettingTab extends PluginSettingTab {
 			});
 		if (PRO_PURCHASE_URL) {
 			proSetting.addButton((button) => {
-				button.setButtonText("前往爱发电购买").onClick(() => {
+				button.setButtonText("查看 Pro 购买方式").onClick(() => {
 					window.open(PRO_PURCHASE_URL, "_blank", "noopener,noreferrer");
 				});
 			});

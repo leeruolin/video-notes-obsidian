@@ -58,12 +58,12 @@ export class VideoNotesProModal extends Modal {
 		} else {
 			contentEl.createEl("p", {
 				cls: "vn-pro-lede",
-				text: "购买方式：在作者的爱发电页面购买「视频旁注 Pro」方案（¥20），付款后凭订单号领取授权码；一个授权码可以长期使用，不绑定设备。",
+				text: "购买方式：使用微信或支付宝向作者付款（¥20 一次性买断），付款后凭付款截图和订单号联系作者领取授权码；一个授权码可以长期使用，不绑定设备。",
 			});
 			if (PRO_PURCHASE_URL) {
 				const link = contentEl.createEl("a", {
 					cls: "vn-pro-buy-link",
-					text: "前往爱发电购买 Pro",
+					text: "查看 Pro 购买方式",
 					href: PRO_PURCHASE_URL,
 				});
 				link.setAttr("target", "_blank");
