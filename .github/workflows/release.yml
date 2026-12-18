@@ -1,0 +1,33 @@
+name: Build and release Obsidian plugin
+
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Verify tag matches manifest version
+        run: |
+          node -e 'const m=require("./manifest.json"); if (process.env.GITHUB_REF_NAME !== m.version) { console.error("Tag " + process.env.GITHUB_REF_NAME + " != manifest " + m.version); process.exit(1); }'
+      - name: Create GitHub release with the three required assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            main.js manifest.json styles.css \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes
