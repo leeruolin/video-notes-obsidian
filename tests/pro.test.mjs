@@ -1,0 +1,68 @@
+import assert from "node:assert/strict";
+import { before, describe, test } from "node:test";
+import { importTs } from "./helpers.mjs";
+
+let pro;
+
+before(async () => {
+	pro = await importTs("src/pro.ts");
+});
+
+describe("offline Pro unlock codes", () => {
+	test("creates a verifiable code with buyer and order information", () => {
+		const key = pro.createProLicenseCode("AFD-2026-0001", "小张", "2026-12-20");
+		const result = pro.verifyProLicense(key);
+		assert.equal(result.valid, true);
+		assert.deepEqual(result.license, {
+			orderId: "AFD-2026-0001",
+			buyer: "小张",
+			issuedAt: "2026-12-20",
+		});
+		assert.match(pro.proLicenseSummary(result), /小张/);
+		assert.match(pro.proLicenseSummary(result), /AFD-2026-0001/);
+	});
+
+	test("tolerates pasted whitespace but rejects empty input", () => {
+		const key = pro.createProLicenseCode("ORDER-2", "", "2026-12-20");
+		const spaced = `  ${key.slice(0, 18)}\n${key.slice(18, 40)} ${key.slice(40)}  `;
+		assert.equal(pro.verifyProLicense(spaced).valid, true);
+		assert.equal(pro.verifyProLicense("").valid, false);
+		assert.equal(pro.verifyProLicense(undefined).valid, false);
+		assert.equal(pro.verifyProLicense(42).valid, false);
+		assert.match(pro.proLicenseSummary(pro.verifyProLicense("")), /免费版/);
+	});
+
+	test("detects a changed payload or checksum", () => {
+		const key = pro.createProLicenseCode("ORDER-3", "buyer", "2026-12-20");
+		const parts = key.split(".");
+		const changedPayload = `${parts[0]}.${parts[1].slice(0, -1)}A.${parts[2]}`;
+		const changedChecksum = `${parts[0]}.${parts[1]}.${parts[2].replace(/^./, (c) => (c === "a" ? "b" : "a"))}`;
+		assert.equal(pro.verifyProLicense(changedPayload).valid, false);
+		assert.equal(pro.verifyProLicense(changedChecksum).valid, false);
+	});
+
+	test("rejects malformed headers, payloads and another product's signed payload", () => {
+		const key = pro.createProLicenseCode("ORDER-4", "buyer", "2026-12-20");
+		const [, encoded, checksum] = key.split(".");
+		assert.equal(pro.verifyProLicense(`NOTPRO1.${encoded}.${checksum}`).valid, false);
+		assert.equal(pro.verifyProLicense(`${encoded}.${checksum}`).valid, false);
+		for (const order of ["", "   "]) {
+			assert.throws(() => pro.createProLicenseCode(order));
+		}
+		const wrongProduct = Buffer.from(
+			JSON.stringify({ v: 1, p: "another-plugin", order: "ORDER-4", buyer: "", issuedAt: "2026-12-20" }),
+			"utf8",
+		).toString("base64url");
+		assert.equal(pro.verifyProLicense(`VNPRO1.${wrongProduct}.${pro.proLicenseChecksum(wrongProduct)}`).valid, false);
+		const badVersion = Buffer.from(
+			JSON.stringify({ v: 2, p: pro.PRO_PRODUCT_ID, order: "ORDER-4", buyer: "", issuedAt: "2026-12-20" }),
+			"utf8",
+		).toString("base64url");
+		assert.equal(pro.verifyProLicense(`VNPRO1.${badVersion}.${pro.proLicenseChecksum(badVersion)}`).valid, false);
+	});
+
+	test("the selling price is pinned to the configured CNY price", () => {
+		assert.equal(pro.PRO_PRICE_CNY, 20);
+		assert.equal(pro.PRO_PRODUCT_ID, "video-notes-obsidian");
+	});
+});

@@ -91,6 +91,8 @@ import {
 	normaliseLearningStore,
 } from "./learning";
 import { VideoNotesLearningReportModal } from "./learning-report-modal";
+import { VideoNotesProModal } from "./pro-modal";
+import { PRO_PRICE_CNY, PRO_PURCHASE_URL, verifyProLicense } from "./pro";
 import {
 	canonicalHistoryKey,
 	clampNumber,
@@ -141,6 +143,17 @@ export default class VideoNotesPlugin extends Plugin {
 	private agentStopRequested = false;
 	private chatModal: VideoNotesChatModal | null = null;
 	private learningReportModal: VideoNotesLearningReportModal | null = null;
+
+	isProUnlocked(): boolean {
+		return verifyProLicense(this.settings.proLicenseKey).valid;
+	}
+
+	/** Shows the local unlock dialog instead of running a Pro-only action. */
+	private requirePro(feature: string): boolean {
+		if (this.isProUnlocked()) return true;
+		new VideoNotesProModal(this.app, this, feature).open();
+		return false;
+	}
 
 	async onload(): Promise<void> {
 		await this.loadSettings();
@@ -629,6 +642,7 @@ export default class VideoNotesPlugin extends Plugin {
 
 	// ------------------------------------------------------------ study records
 	openLearningReportDialog(period: LearningPeriod = "day"): void {
+		if (!this.requirePro("学习日报、周报和月报")) return;
 		if (this.learningReportModal) {
 			this.learningReportModal.setPeriod(period);
 			this.learningReportModal.focus();
@@ -696,6 +710,7 @@ export default class VideoNotesPlugin extends Plugin {
 	// ------------------------------------------------------------------ AI Agent
 	/** Open the persistent, multi-conversation AI chat dialog. */
 	openChatDialog(): void {
+		if (!this.requirePro("AI 对话")) return;
 		if (this.chatModal) {
 			this.chatModal.focusInput();
 			return;
@@ -723,6 +738,7 @@ export default class VideoNotesPlugin extends Plugin {
 		messages: ApiChatMessage[],
 		tools: ChatToolDefinition[],
 	): Promise<ChatCompletionResult> {
+		if (!this.isProUnlocked()) throw new Error("AI 对话需要「视频旁注 Pro」授权。");
 		const settings = this.settings;
 		const url = this.agentApiEndpoint(settings.agentApiBaseUrl, "chat/completions");
 		if (!url || !settings.agentChatModel.trim()) {
@@ -995,6 +1011,7 @@ export default class VideoNotesPlugin extends Plugin {
 			new Notice("AI 正在处理，请稍候…");
 			return;
 		}
+		if (!this.requirePro("撤销 AI 整理")) return;
 		const markdownView = this.getActiveMarkdownView();
 		if (!markdownView) {
 			new Notice("请先打开要撤销整理的笔记。");
@@ -1150,6 +1167,7 @@ export default class VideoNotesPlugin extends Plugin {
 	}
 
 	private async requestAgentChat(prompt: { system: string; user: string }): Promise<string> {
+		if (!this.isProUnlocked()) throw new Error("AI 学习助手需要「视频旁注 Pro」授权。");
 		const settings = this.settings;
 		const url = this.agentApiEndpoint(settings.agentApiBaseUrl, "chat/completions");
 		if (!url || !settings.agentChatModel.trim()) {
@@ -1333,6 +1351,7 @@ export default class VideoNotesPlugin extends Plugin {
 	}
 
 	private async runAgentTask(task: AgentTask): Promise<void> {
+		if (!this.requirePro("AI 学习助手")) return;
 		const view = this.getVideoView();
 		if (!view) {
 			new Notice("请先打开视频旁注侧栏，并打开一篇要写入的笔记。");
@@ -1883,6 +1902,29 @@ class VideoNotesSettingTab extends PluginSettingTab {
 			cls: "vn-settings-lede",
 			text: "一边看网页视频，一边在 Obsidian 里记笔记。所有设置只保存在当前仓库的插件数据中。",
 		});
+
+		const proState = verifyProLicense(this.plugin.settings.proLicenseKey);
+		const proBuyer = proState.license?.buyer ? ` · ${proState.license.buyer}` : "";
+		const proSetting = new Setting(containerEl)
+			.setName(proState.valid ? "视频旁注 Pro · 已解锁" : `视频旁注 Pro · ¥${PRO_PRICE_CNY} 买断`)
+			.setDesc(
+				proState.valid
+					? `授权码已在本机通过验证${proBuyer}。学习报告与 AI 学习助手已解锁，不绑定设备。`
+					: "播放、时间戳、截图和页面收藏永久免费。Pro 解锁学习日报/周报/月报与 AI 学习助手。购买后输入授权码即可，一次性付费。",
+			)
+			.addButton((button) => {
+				button
+					.setButtonText(proState.valid ? "管理 Pro 授权" : "输入 Pro 授权码")
+					.setCta()
+					.onClick(() => new VideoNotesProModal(this.app, this.plugin, "Pro 功能").open());
+			});
+		if (PRO_PURCHASE_URL) {
+			proSetting.addButton((button) => {
+				button.setButtonText("前往爱发电购买").onClick(() => {
+					window.open(PRO_PURCHASE_URL, "_blank", "noopener,noreferrer");
+				});
+			});
+		}
 
 		new Setting(containerEl)
 			.setName("视频侧栏位置")

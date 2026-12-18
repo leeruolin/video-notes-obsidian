@@ -1,9 +1,9 @@
 {
 	"id": "video-notes-obsidian",
 	"name": "视频旁注",
-	"version": "1.8.0",
+	"version": "1.9.0",
 	"minAppVersion": "1.5.0",
-	"description": "在 Obsidian 侧栏一边看网页视频、一边做笔记，支持左右摆放、时间戳、截图、页面收藏、学习计时与日报/周报/月报（含多P学习内容）、多对话 AI 聊天、长期记忆、AI 笔记工具、语音课件、可撤销的笔记整理、来源行内小字标注、自定义提示词、学习计划和仅音频模式；支持 DeepSeek 官方 API。",
+	"description": "在 Obsidian 侧栏一边看网页视频、一边做笔记：左右摆放、时间戳、截图、收藏；学习计时和日报/周报/月报（多P学习内容，Pro）；Pro 解锁全部 AI：DeepSeek/OpenAI、AI课件、撤销整理、行内来源、自定义提示词、AI对话、长期记忆、笔记工具；免费版保留视频播放、时间戳、截图、收藏等功能。",
 	"author": "liruolin",
 	"isDesktopOnly": true
 }

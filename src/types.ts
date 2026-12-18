@@ -28,6 +28,7 @@ export interface VideoNotesSettings {
 	agentStudyPlanExtraPrompt: string;
 	learningTrackingEnabled: boolean;
 	learningReportFolder: string;
+	proLicenseKey: string;
 }
 
 export interface RecentVideo {
@@ -79,6 +80,7 @@ export const DEFAULT_SETTINGS: VideoNotesSettings = {
 	agentStudyPlanExtraPrompt: "",
 	learningTrackingEnabled: true,
 	learningReportFolder: "学习记录",
+	proLicenseKey: "",
 };
 
 export const SEEK_STEPS = [5, 10, 15, 30, 60];
@@ -168,6 +170,7 @@ export function normaliseSettings(value: Partial<VideoNotesSettings> | undefined
 				: "",
 		learningTrackingEnabled: input.learningTrackingEnabled !== false,
 		learningReportFolder: normaliseLearningReportFolder(input.learningReportFolder),
+		proLicenseKey: typeof input.proLicenseKey === "string" ? input.proLicenseKey.trim() : "",
 	};
 }
 

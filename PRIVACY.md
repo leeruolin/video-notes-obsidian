@@ -11,7 +11,8 @@ advertising data.**
 The plugin stores the following inside your vault, in
 `.obsidian/plugins/video-notes-obsidian/data.json` unless noted otherwise:
 
-- plugin settings, including API endpoints, model names, and API keys you enter;
+- plugin settings, including API endpoints, model names, API keys, and a Pro
+  license key you enter;
 - watched-page history, resume positions, page favorites, and learning-time
   records (timestamps, duration, video title, and multi-part title);
 - AI chat conversations and long-term memory entries that you create;
@@ -47,9 +48,14 @@ The plugin connects to the network only in these cases:
   this step.
 - **API keys** you enter are sent as authorization headers only to the API
   endpoint you configure. They are not included in Bing research requests.
+- **Pro license keys** are verified locally by the plugin. Entering, saving, or
+  removing a key does not make any network request, and the key is not sent to
+  the developer or any license server.
 
 The plugin's AI features are optional and require your own compatible API key
-or endpoint. The plugin does not supply a model or quota.
+or endpoint. The plugin does not supply a model or quota. Learning reports and
+the AI features are unlocked by a Pro license; free features remain available
+without one.
 
 ## Your control
 

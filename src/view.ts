@@ -128,6 +128,7 @@ export class VideoNotesView extends ItemView {
 	private organizeButtonEl!: HTMLButtonElement;
 	private chatButtonEl!: HTMLButtonElement;
 	private undoOrganizedButtonEl!: HTMLButtonElement;
+	private learningButtonEl!: HTMLButtonElement;
 
 	private webviewEl: WebviewTag | null = null;
 	private extraRateOptionEl: HTMLOptionElement | null = null;
@@ -242,6 +243,7 @@ export class VideoNotesView extends ItemView {
 		this.updateSideButton();
 		this.refreshFavoriteIndicator();
 		this.updateVideoControls();
+		this.updateProControls();
 		void this.syncVideoState();
 	}
 
@@ -371,6 +373,25 @@ export class VideoNotesView extends ItemView {
 		this.coursewareButtonEl.toggleAttribute("aria-busy", busy);
 		this.organizeButtonEl.toggleAttribute("aria-busy", this.agentBusy === "organize");
 		this.undoOrganizedButtonEl.toggleAttribute("aria-busy", false);
+	}
+
+	/** Paid features stay clickable so the click can open the local unlock dialog. */
+	private updateProControls(): void {
+		if (!this.uiReady || !this.learningButtonEl) return;
+		const unlocked = this.plugin.isProUnlocked();
+		for (const badge of Array.from(this.rootEl.querySelectorAll<HTMLElement>(".vn-pro-badge"))) {
+			badge.hidden = unlocked;
+		}
+		for (const button of [
+			this.learningButtonEl,
+			this.coursewareButtonEl,
+			this.organizeButtonEl,
+			this.chatButtonEl,
+			this.undoOrganizedButtonEl,
+		]) {
+			button.classList.toggle("vn-pro-locked", !unlocked);
+			button.setAttribute("aria-disabled", unlocked ? "false" : "true");
+		}
 	}
 
 	private updateAudioOnlyButton(): void {
@@ -692,18 +713,19 @@ export class VideoNotesView extends ItemView {
 		});
 
 		// ---------------------------------------------------------- study records
-		const learningButton = root.createEl("button", {
+		const learningButton = (this.learningButtonEl = root.createEl("button", {
 			cls: "vn-learning-report-btn",
 			attr: {
 				type: "button",
 				"aria-label": "打开学习报告：按实际播放时间生成学习日报、周报和月报",
 			},
-		});
+		}));
 		const learningIcon = learningButton.createSpan({ cls: "vn-learning-report-icon" });
 		setIcon(learningIcon, "calendar-range");
 		const learningCopy = learningButton.createSpan({ cls: "vn-learning-report-copy" });
 		learningCopy.createSpan({ cls: "vn-learning-report-title", text: "学习报告" });
 		learningCopy.createSpan({ cls: "vn-learning-report-subtitle", text: "日报 · 周报 · 月报" });
+		learningButton.createSpan({ cls: "vn-pro-badge", text: "PRO" });
 		setTooltip(learningButton, "查看并保存学习日报、周报、月报：按真实播放时长和视频分P标题生成");
 		learningButton.addEventListener("click", () => this.plugin.openLearningReportDialog("day"));
 
@@ -714,6 +736,7 @@ export class VideoNotesView extends ItemView {
 		const agentHeadIcon = agentHead.createSpan({ cls: "vn-agent-head-icon" });
 		setIcon(agentHeadIcon, "sparkles");
 		agentHead.createSpan({ cls: "vn-agent-heading", text: "AI 学习助手" });
+		agentHead.createSpan({ cls: "vn-pro-badge", text: "PRO" });
 		const agentChevron = agentHead.createSpan({ cls: "vn-agent-chevron" });
 		setIcon(agentChevron, "chevron-down");
 		const agentBody = agentPanel.createDiv({ cls: "vn-agent-body" });
@@ -804,6 +827,7 @@ export class VideoNotesView extends ItemView {
 		this.updateSideButton();
 		this.refreshFavoriteIndicator();
 		this.updateAgentControls();
+		this.updateProControls();
 		this.updateAudioOnlyButton();
 	}
 
