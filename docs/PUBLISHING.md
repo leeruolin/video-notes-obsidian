@@ -32,13 +32,18 @@
 
 ## 还需要账号持有人执行
 
-1. **GitHub**：登录 GitHub，新建公开仓库（建议 `video-notes-obsidian`），然后在本机授权：
-   `gh auth login` 或提供可用的仓库地址/推送方式；之后推送 `main` 和 tag `1.9.0`。
+1. **GitHub**：作者已提供用户名 `leeruolin`。截至 2026-12-19，该账号还没有公开仓库，
+   请登录 GitHub 新建公开空仓库 `video-notes-obsidian`（不要初始化 README），然后在本机授权
+   GitHub 推送（`gh auth login` 或配置 SSH / HTTPS 凭据）；之后推送 `main` 和 tag `1.9.0`。
 2. 确认 `.github/workflows/release.yml` 在 GitHub Actions 成功运行，并检查 Release 附件
    是否正好是 `main.js`、`manifest.json`、`styles.css`。
 3. **Obsidian Community**：用 Obsidian 账号登录 <https://community.obsidian.md>，
    在开发者后台连接 GitHub、添加插件，填写仓库地址并提交审核。
-4. **收款渠道和购买链接**：把作者的爱发电商品页链接和 GitHub 用户名/仓库地址提供给开发助手，
+4. **收款渠道和购买链接**：爱发电的赞助方案按月，但「售卖商品 → 上架新商品 → 关联动态」
+   可以发布 **一次性付费动态**（买家购买后永久查看，见官方指南
+   <https://guide.afdian.com/creator/sell-post>）。请用这个入口上架
+   **「视频旁注 Pro · 永久授权」¥20** 的商品，不要用 ¥20/月方案；商品说明请写明
+   「一次性买断，凭订单号领取 VNPRO1 授权码，不续费」。把商品页链接提供给开发助手，
    以更新 README、`src/pro-config.json` 和发布地址。**在商品页可购买、授权码能实际交付之前，
    不要对外发布 Pro 或声称已可购买。**
 5. **授权码交付**：每笔订单成功后在作者本机运行
@@ -56,8 +61,8 @@
   AI 笔记工具、阶段学习计划）。
 - 授权方式是离线 VNPRO1 码；这是开源插件里的付费解锁门槛，**不是强 DRM**。
   授权不绑定设备，插件不上传授权码。算法在源码中公开，买家应知悉这一点。
-- 收款使用作者指定的爱发电渠道；目前仍缺商品页 URL、GitHub 账号与仓库地址，
-  因此**尚未提交 Obsidian Community，也尚未正式开卖**。
+- 收款使用作者指定的爱发电渠道；GitHub 用户名已确认（`leeruolin`），但仍缺公开仓库、
+  商品页 URL 和账号登录授权，因此**尚未提交 Obsidian Community，也尚未正式开卖**。
 
 ## 提交后的维护
 
