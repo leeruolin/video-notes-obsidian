@@ -2825,6 +2825,66 @@
 	font-weight: 650;
 }
 
+.vn-pro-content .vn-pro-payment {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	margin: 10px 0 12px;
+	padding: 10px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	background: var(--background-secondary);
+}
+
+.vn-pro-content .vn-pro-qr-wrap {
+	flex: 0 0 auto;
+	margin: 0;
+	text-align: center;
+}
+
+.vn-pro-content .vn-pro-qr {
+	display: block;
+	width: 180px;
+	height: 180px;
+	max-width: 100%;
+	border-radius: 5px;
+	background: #fff;
+}
+
+.vn-pro-content .vn-pro-qr-wrap figcaption {
+	margin-top: 5px;
+	color: var(--text-normal);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.vn-pro-content .vn-pro-payment-steps {
+	min-width: 0;
+	font-size: 12px;
+	line-height: 1.55;
+}
+
+.vn-pro-content .vn-pro-payment-steps ol {
+	margin: 4px 0 0;
+	padding-left: 18px;
+}
+
+.vn-pro-content .vn-pro-payment-steps li + li {
+	margin-top: 4px;
+}
+
+.vn-pro-content .vn-pro-payee {
+	margin: 3px 0 0;
+	color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+	.vn-pro-content .vn-pro-payment {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+}
+
 .vn-pro-content .vn-pro-label {
 	display: block;
 	margin: 12px 0 5px;

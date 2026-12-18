@@ -26,7 +26,7 @@
 - [x] `versions.json` 包含 `1.9.0`；`main.js`、`manifest.json`、`styles.css` 同源构建。
 - [x] `README.md` 含安装、功能、隐私、验证环境和已知限制；`docs/` 有截图。
 - [x] `PRIVACY.md`；`LICENSE`（MIT）。
-- [x] `npm test`、`npm run typecheck`、`npm run build` 通过；自动测试 129 项。
+- [x] `npm test`、`npm run typecheck`、`npm run build` 通过；自动测试 130 项。
 - [x] `.github/workflows/release.yml`：推送版本 tag 后自动测试、构建并创建 GitHub Release。
 - [x] Pro 授权层：¥20 买断、离线 VNPRO1 授权码、免费 / Pro 门禁、设置页状态与解锁窗口。
 
@@ -39,12 +39,13 @@
    是否正好是 `main.js`、`manifest.json`、`styles.css`。
 3. **Obsidian Community**：用 Obsidian 账号登录 <https://community.obsidian.md>，
    在开发者后台连接 GitHub、添加插件，填写仓库地址并提交审核。
-4. **收款渠道和购买方式**：作者决定暂不走爱发电，先用**微信或支付宝**收款并人工发货。
-   请准备收款码图片、收款昵称（用于核对付款）和售后联系方式，放入 `docs/` 或告诉开发助手；
-   再把收款说明写进 README、`src/pro-config.json` 和插件的 Pro 购买窗口。
-   付款流程为：扫码付款 ¥20（备注「视频旁注」）→ 把付款截图与订单号发给作者 →
-   作者用 `scripts/license.mjs` 生成 VNPRO1 码并人工发出。**在收款码可用、能实际交付授权码之前，
-   不要对外发布 Pro 或声称已可购买。**
+4. **收款渠道和购买方式**：已配置作者的**支付宝**收款码（¥20，收款方 `林sir(**林)`），
+   不走爱发电。源图位于 `docs/alipay-qr.jpg`，插件通过 `src/pro-payment.ts` 内嵌 data URL
+   显示，`src/pro-config.json` 中 `paymentPayee` 为收款方说明。
+   付款流程：在 Pro 授权窗口扫码付款 ¥20 → 保留付款截图、支付宝昵称和付款时间，发给作者 →
+   作者用 `scripts/license.mjs` 生成 VNPRO1 码并人工发出。
+   **仍需作者补充售后联系方式**（微信号、邮箱或 GitHub Issues 等），并写入 README 和 Pro 购买窗口；
+   在确认能实际交付授权码、仓库公开可访问前，不要对外声称已可购买。
 5. **授权码交付**：每笔订单成功后在作者本机运行
    `node scripts/license.mjs issue --order <订单号> --buyer <称呼>`，把生成的 `VNPRO1...`
    码私信发给买家。买家在 **设置 → 视频旁注 Pro → 输入 Pro 授权码** 粘贴并保存。
@@ -60,8 +61,9 @@
   AI 笔记工具、阶段学习计划）。
 - 授权方式是离线 VNPRO1 码；这是开源插件里的付费解锁门槛，**不是强 DRM**。
   授权不绑定设备，插件不上传授权码。算法在源码中公开，买家应知悉这一点。
-- 收款暂定使用**微信或支付宝**直接收款并人工发货，不走爱发电。GitHub 仓库、收款码和
-  账号登录授权尚未就绪，因此**尚未提交 Obsidian Community，也尚未正式开卖**。
+- 使用**支付宝**收款并人工发货，不走爱发电。收款码已嵌入插件；GitHub 仓库公开可访问性、
+  售后联系方式、账号登录授权及 Obsidian Community 提交尚未确认，
+  因此**尚未提交 Obsidian Community，也尚未正式开卖**。
 
 ## 提交后的维护
 

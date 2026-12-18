@@ -3,6 +3,7 @@ import config from "./pro-config.json";
 
 export const PRO_PRICE_CNY: number = config.priceCny;
 export const PRO_PURCHASE_URL: string = config.purchaseUrl;
+export const PRO_PAYMENT_PAYEE: string = config.paymentPayee;
 export const PRO_PRODUCT_ID: string = config.product;
 export const PRO_LICENSE_SALT: string = config.checksumSalt;
 export const PRO_CODE_PREFIX = "VNPRO1";

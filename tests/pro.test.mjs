@@ -3,9 +3,11 @@ import { before, describe, test } from "node:test";
 import { importTs } from "./helpers.mjs";
 
 let pro;
+let proPayment;
 
 before(async () => {
 	pro = await importTs("src/pro.ts");
+	proPayment = await importTs("src/pro-payment.ts");
 });
 
 describe("offline Pro unlock codes", () => {
@@ -64,5 +66,13 @@ describe("offline Pro unlock codes", () => {
 	test("the selling price is pinned to the configured CNY price", () => {
 		assert.equal(pro.PRO_PRICE_CNY, 20);
 		assert.equal(pro.PRO_PRODUCT_ID, "video-notes-obsidian");
+		assert.equal(pro.PRO_PAYMENT_PAYEE, "林sir(**林)");
+	});
+
+	test("embeds the author-provided Alipay payment QR for the unlock window", () => {
+		assert.match(proPayment.PRO_ALIPAY_QR_DATA_URL, /^data:image\/jpeg;base64,/);
+		const bytes = Buffer.from(proPayment.PRO_ALIPAY_QR_DATA_URL.split(",", 2)[1], "base64");
+		assert.deepEqual([...bytes.subarray(0, 2)], [0xff, 0xd8]);
+		assert.ok(bytes.length > 10_000, "the QR asset should not be an empty placeholder");
 	});
 });

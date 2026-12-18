@@ -2,5 +2,7 @@
 	"product": "video-notes-obsidian",
 	"priceCny": 20,
 	"checksumSalt": "908b552f3bee4b7be77745285fd8539dfc7ce6517b8e0ad7",
-	"purchaseUrl": ""
+	"purchaseUrl": "",
+	"paymentMethod": "alipay",
+	"paymentPayee": "林sir(**林)"
 }

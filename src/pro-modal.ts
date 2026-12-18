@@ -3,9 +3,11 @@ import type VideoNotesPlugin from "./main";
 import {
 	PRO_PRICE_CNY,
 	PRO_PURCHASE_URL,
+	PRO_PAYMENT_PAYEE,
 	normaliseProLicenseKey,
 	verifyProLicense,
 } from "./pro";
+import { PRO_ALIPAY_QR_DATA_URL } from "./pro-payment";
 
 /**
  * One place to explain the free/Pro split and verify an offline unlock code.
@@ -58,7 +60,7 @@ export class VideoNotesProModal extends Modal {
 		} else {
 			contentEl.createEl("p", {
 				cls: "vn-pro-lede",
-				text: "购买方式：使用微信或支付宝向作者付款（¥20 一次性买断），付款后凭付款截图和订单号联系作者领取授权码；一个授权码可以长期使用，不绑定设备。",
+				text: "购买方式：支付宝扫码付款（¥20 一次性买断），付款后由作者人工发放授权码；一个授权码可以长期使用，不绑定设备。",
 			});
 			if (PRO_PURCHASE_URL) {
 				const link = contentEl.createEl("a", {
@@ -68,6 +70,35 @@ export class VideoNotesProModal extends Modal {
 				});
 				link.setAttr("target", "_blank");
 				link.setAttr("rel", "noopener noreferrer");
+			}
+			const payment = contentEl.createDiv({ cls: "vn-pro-payment" });
+			const figure = payment.createEl("figure", { cls: "vn-pro-qr-wrap" });
+			figure.createEl("img", {
+				cls: "vn-pro-qr",
+				attr: {
+					src: PRO_ALIPAY_QR_DATA_URL,
+					alt: `支付宝收款码：向 ${PRO_PAYMENT_PAYEE} 支付 ¥${PRO_PRICE_CNY}，购买视频旁注 Pro`,
+					width: "180",
+					height: "180",
+				},
+			});
+			figure.createEl("figcaption", { text: `支付宝扫码 · ¥${PRO_PRICE_CNY}` });
+			const paymentText = payment.createDiv({ cls: "vn-pro-payment-steps" });
+			paymentText.createEl("strong", { text: "付款后人工发放授权码" });
+			if (PRO_PAYMENT_PAYEE) {
+				paymentText.createEl("p", {
+					cls: "vn-pro-payee",
+					text: `收款方：${PRO_PAYMENT_PAYEE}`,
+				});
+			}
+			const steps = paymentText.createEl("ol");
+			for (const line of [
+				`用支付宝「扫一扫」扫描收款码，确认付款 ¥${PRO_PRICE_CNY}。`,
+				"保留付款成功截图，并记下你的支付宝昵称。",
+				"把付款截图、支付宝昵称和付款时间发给作者（请通过你获取本插件的渠道联系作者）。",
+				"作者确认后回复 VNPRO1 授权码；把授权码粘贴到下方并验证。",
+			]) {
+				steps.createEl("li", { text: line });
 			}
 		}
 
