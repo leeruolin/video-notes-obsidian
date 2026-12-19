@@ -1,6 +1,6 @@
 # 上线 Obsidian Community 清单
 
-状态：**1.9.1 的插件 ID 修复与 release 包已在本地完成；待推送 `main` / tag `1.9.1` 并确认 GitHub Actions Release，之后用 Obsidian 账号在 Community 开发者后台提交审核**（2026-12-19）。
+状态：**1.9.1 已由 GitHub Actions 发布（运行 50416031899 成功，`main` `97f0dcf`、tag `1.9.1`）；待用 Obsidian 账号在 Community 开发者后台提交审核**（2026-12-19）。
 
 > 2026-12-19 修复：Community 提交提示“插件 ID 不允许”，因此 1.9.1 起把插件 ID 从
 > `video-notes-obsidian` 改为 `video-side-notes`，并同步更新 `package.json`、`versions.json`、
@@ -36,9 +36,10 @@
 - [x] `npm test`、`npm run typecheck`、`npm run build` 通过；自动测试 131 项。
 - [x] `.github/workflows/release.yml`：推送版本 tag 后自动测试、构建并创建 GitHub Release。
 - [x] Pro 授权层：¥20 买断、离线 VNPRO1 授权码、免费 / Pro 门禁、设置页状态与解锁窗口。
-- [ ] 公开仓库 <https://github.com/leeruolin/video-notes-obsidian> 待推送 `main` 和 tag `1.9.1`；
-  tag 会触发 GitHub Actions 自动测试、构建并创建 [Release 1.9.1](https://github.com/leeruolin/video-notes-obsidian/releases/tag/1.9.1)，
-  三个附件应与本机构建逐字节一致。
+- [x] 公开仓库 <https://github.com/leeruolin/video-notes-obsidian> 已推送 `main`（`97f0dcf`）和 tag `1.9.1`；
+  [GitHub Actions 运行 50416031899](https://github.com/leeruolin/video-notes-obsidian/actions/runs/50416031899)
+  成功，[Release 1.9.1](https://github.com/leeruolin/video-notes-obsidian/releases/tag/1.9.1) 的三个附件
+  `main.js`、`manifest.json`、`styles.css` 与本机构建逐字节一致。
 
 ## 还需要账号持有人执行
 
