@@ -1,6 +1,6 @@
 {
   "name": "obsidian-video-notes",
-  "version": "1.9.2",
+  "version": "1.9.3",
   "private": true,
   "description": "Watch web videos beside your notes in Obsidian with free playback, timestamps, screenshots, favorites and audio-only mode. Pro (CNY 20, one-time) unlocks local daily/weekly/monthly learning reports (including multi-part titles) and the entire AI assistant: courseware, faithful note organization with undo and verified citations, custom prompts, multi-conversation chat, long-term memory, note tools, study plans, DeepSeek and OpenAI-compatible APIs.",
   "scripts": {
@@ -11,7 +11,6 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "builtin-modules": "^4.0.0",
     "esbuild": "^0.25.0",
     "obsidian": "^1.8.7",
     "typescript": "^5.7.0"

@@ -97,4 +97,12 @@ describe("release metadata", () => {
 		assert.match(manifest.name, /^[A-Za-z0-9 +()\-]+$/, "only Basic Latin letters, spaces and allowed punctuation");
 		assert.ok(!/obsidian|plugin/i.test(manifest.name), "must not include Obsidian or Plugin");
 	});
+
+	test("the Obsidian plugin description follows the Community listing guidelines", () => {
+		const manifest = readJson("manifest.json");
+		assert.equal(typeof manifest.description, "string");
+		assert.ok(manifest.description.length > 0 && manifest.description.length <= 250);
+		assert.ok(!/obsidian|plugin/i.test(manifest.description), "must not include Obsidian or Plugin");
+		assert.match(manifest.description, /[.!?。！？]$/, "must end with punctuation");
+	});
 });

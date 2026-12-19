@@ -58,18 +58,14 @@ import {
 	type ResearchSource,
 } from "./research";
 import {
-	buildChatSystemPrompt,
 	normaliseChatStore,
 	parseChatCompletion,
 	rememberFact,
 	type ApiChatMessage,
 	type ChatCompletionResult,
-	type ChatStore,
 } from "./chat";
 import {
-	getChatToolDefinitions,
 	normaliseNotePathInput,
-	parseToolArguments,
 	appendNoteText,
 	replaceNoteText,
 	type ChatToolDefinition,
@@ -78,7 +74,6 @@ import {
 import { VideoNotesChatModal } from "./chat-modal";
 import {
 	emptyLearningStore,
-	generateLearningReport,
 	learningReportBlock,
 	normaliseLearningReportFolder,
 	pruneLearningStore,
@@ -87,7 +82,6 @@ import {
 	type LearningInput,
 	type LearningPeriod,
 	type LearningReport,
-	type LearningReportRequest,
 	normaliseLearningStore,
 } from "./learning";
 import { VideoNotesLearningReportModal } from "./learning-report-modal";
@@ -255,7 +249,7 @@ export default class VideoNotesPlugin extends Plugin {
 		);
 
 		this.registerMarkdownPostProcessor((element) => this.markTimestampLinks(element));
-		this.registerDomEvent(document, "click", (event) => this.handleTimestampLinkClick(event), true);
+		this.registerDomEvent(activeDocument, "click", (event) => this.handleTimestampLinkClick(event), true);
 
 		this.app.workspace.onLayoutReady(() => {
 			const view = this.app.workspace.getActiveViewOfType(MarkdownView);
@@ -281,7 +275,8 @@ export default class VideoNotesPlugin extends Plugin {
 			this.saveDirty = false;
 			void this.saveData(this.data);
 		}
-		this.app.workspace.detachLeavesOfType(VIEW_TYPE_VIDEO_NOTES);
+		// Intentionally leave the view attached: Obsidian restores the leaf to
+		// the location chosen by the user when the plugin is enabled again.
 	}
 
 	// -------------------------------------------------------------- persistence
@@ -289,7 +284,7 @@ export default class VideoNotesPlugin extends Plugin {
 		const raw = (await this.loadData()) as Partial<VideoNotesData> | null;
 		this.settings = normaliseSettings(raw?.settings);
 
-		const rawRecent: unknown[] = Array.isArray(raw?.recent) ? (raw?.recent as unknown[]) : [];
+		const rawRecent: unknown[] = Array.isArray(raw?.recent) ? raw.recent : [];
 		const seen = new Set<string>();
 		const recent: RecentVideo[] = [];
 		for (const item of rawRecent) {
@@ -1304,7 +1299,7 @@ export default class VideoNotesPlugin extends Plugin {
 		let decoded: AudioBuffer;
 		try {
 			const context = new OfflineAudioContext(1, 1, DEEPSEEK_ASR_SAMPLE_RATE);
-			const source = audio.buffer.slice(audio.byteOffset, audio.byteOffset + audio.byteLength) as ArrayBuffer;
+			const source = audio.slice().buffer;
 			decoded = await context.decodeAudioData(source);
 		} catch (error) {
 			throw new Error(
@@ -1741,7 +1736,7 @@ export default class VideoNotesPlugin extends Plugin {
 	}
 
 	private async jumpToNoteTimestamp(url: string, seconds: number): Promise<void> {
-		const previousLeaf = this.app.workspace.activeLeaf;
+		const previousLeaf = this.app.workspace.getActiveViewOfType(MarkdownView)?.leaf ?? this.lastMarkdownLeaf;
 		try {
 			await this.activateView();
 			const view = this.getVideoView();
@@ -1897,7 +1892,7 @@ class VideoNotesSettingTab extends PluginSettingTab {
 		const { containerEl } = this;
 		containerEl.empty();
 		containerEl.addClass("vn-settings");
-		containerEl.createEl("h2", { text: "视频旁注设置" });
+		new Setting(containerEl).setName("视频旁注设置").setHeading();
 		containerEl.createEl("p", {
 			cls: "vn-settings-lede",
 			text: "一边看网页视频，一边在 Obsidian 里记笔记。所有设置只保存在当前仓库的插件数据中。",
@@ -1970,7 +1965,7 @@ class VideoNotesSettingTab extends PluginSettingTab {
 					});
 			});
 
-		this.previewEl = containerEl.createEl("div", { cls: "vn-settings-preview" });
+		this.previewEl = containerEl.createDiv({ cls: "vn-settings-preview" });
 		this.updatePreview();
 
 		new Setting(containerEl)
@@ -2005,7 +2000,6 @@ class VideoNotesSettingTab extends PluginSettingTab {
 				slider
 					.setLimits(MIN_ZOOM, MAX_ZOOM, 0.05)
 					.setValue(this.plugin.settings.zoom)
-					.setDynamicTooltip()
 					.onChange(async (value) => {
 						this.plugin.settings.zoom = clampNumber(Math.round(value * 100) / 100, MIN_ZOOM, MAX_ZOOM);
 						await this.plugin.saveSettings();
@@ -2046,7 +2040,7 @@ class VideoNotesSettingTab extends PluginSettingTab {
 				});
 			});
 
-		containerEl.createEl("h3", { text: "学习记录" });
+		new Setting(containerEl).setName("学习记录").setHeading();
 		containerEl.createEl("p", {
 			cls: "vn-settings-section-note",
 			text: "只统计视频实际播放的时间（暂停时不计入），按本地日期汇总。课程标题取自网页视频标题；多 P 视频按每一 P 的标题分别记录。",
@@ -2095,11 +2089,13 @@ class VideoNotesSettingTab extends PluginSettingTab {
 					clearLearningArmed = false;
 					this.plugin.clearLearningRecords();
 					button.setButtonText("已清空");
-					window.setTimeout(() => button.setButtonText("清空学习记录"), 1800);
+					window.setTimeout(() => {
+						button.setButtonText("清空学习记录");
+					}, 1800);
 				});
 			});
 
-		containerEl.createEl("h3", { text: "AI Agent（OpenAI 兼容 / DeepSeek）" });
+		new Setting(containerEl).setName("AI Agent（OpenAI 兼容 / DeepSeek）").setHeading();
 		containerEl.createEl("p", {
 			cls: "vn-settings-section-note",
 			text: "只有点击 AI 按钮时才会把语音或笔记发送到你配置的服务。密钥仅保存在本机插件数据中。",
@@ -2260,7 +2256,7 @@ class VideoNotesSettingTab extends PluginSettingTab {
 					});
 			});
 
-		containerEl.createEl("h4", { text: "整理提示词与联网补充" });
+		new Setting(containerEl).setName("整理提示词与联网补充").setHeading();
 		new Setting(containerEl)
 			.setName("整理时联网查证（Bing 可信站点）")
 			.setDesc(

@@ -1,7 +1,7 @@
 # Obsidian Community 提交资料（草稿）
 
-状态：**`1.9.2` 已发布（tag `1.9.2` 的 [GitHub Actions 运行 50417408105](https://github.com/leeruolin/video-notes-obsidian/actions/runs/50417408105) 成功，[Release 1.9.2](https://github.com/leeruolin/video-notes-obsidian/releases/tag/1.9.2) 已上线）；尚未通过社区审核**。下一步用 Obsidian 账号登录
-<https://community.obsidian.md>，在插件开发者后台填写并提交本仓库。
+状态：**`1.9.2` 已提交至 Community 开发者后台，但未通过 2026-12-19 的自动审核；`1.9.3` 已修复，待发布后重新提交审核**。
+下一步用 Obsidian 账号登录 <https://community.obsidian.md>，在插件开发者后台更新条目并重新提交本仓库。
 
 ## 基本信息
 
@@ -9,15 +9,19 @@
 - 插件 ID：`video-side-notes`
 - 仓库：`https://github.com/leeruolin/video-notes-obsidian`
 - 作者：`liruolin`
-- 最低 Obsidian 版本：`1.5.0`
+- 最低 Obsidian 版本：`1.7.2`（`Workspace.revealLeaf` 自 1.7.2 起提供）
 - 仅桌面端：`true`（使用 Obsidian 桌面端的内嵌网页视图）
 - 许可证：MIT
-- 版本：`1.9.2`；tag 与 `manifest.json` 一致（`1.9.2`，不加 `v`）
+- 版本：`1.9.3`；tag 与 `manifest.json` 一致（`1.9.3`，不加 `v`）
 - 插件 ID 变更：旧 ID `video-notes-obsidian` 被 Community 拒为“插件 ID 不允许”，
   1.9.1 起使用 `video-side-notes`；仓库 URL 与旧 tag `1.9.0` 保持不变。
 - 插件名变更：原 manifest `name` “视频旁注”被 Community 提示 “This name is not allowed in the directory”；
   按 [Manifest 命名规则](https://docs.obsidian.md/manifest)（英文、仅 Basic Latin、唯一），1.9.2 起 `name`
   改为 `Video Side Notes`。中文说明和界面文案中的“视频旁注”保留；`id` 与仓库 URL 不变。
+- 1.9.3 审核修复：重写 manifest 的英文描述并以句点结尾（不含 Obsidian / Plugin）；
+  设置页四个手动 `h2` / `h3` / `h4` 标题改用 `Setting.setHeading()`；`minAppVersion` 升至 `1.7.2`；
+  `onunload` 不再分离插件视图；并修复回调返回 Promise、非必要类型断言、正则转义、`globalThis`
+  和 `builtin-modules` 依赖等 lint 警告。`id`、`name`、Pro 产品标识和仓库 URL 不变。
 
 ## 简介
 
@@ -44,9 +48,9 @@ AI 对话与长期记忆）和学习日报 / 周报 / 月报。核心浏览与�
 - 联网场景均为用户操作触发：打开用户指定的网页、用户配置的 AI 服务商 API，
   以及 Pro 用户开启联网查证时搜索可信站点。搜索词是学习笔记的短摘要。
 - 网页视频由桌面端内嵌浏览器渲染，适用 `isDesktopOnly: true`。
-- 公开仓库、`1.9.2` Release、手动安装包与支付宝收款码已准备好；
-  Obsidian Community 提交及真实付款核验仍待完成。
+- 公开仓库、`1.9.3` Release、手动安装包与支付宝收款码已准备好；
+  Obsidian Community 重新提交及真实付款核验仍待完成。
 - 发布附件必须且只需：`main.js`、`manifest.json`、`styles.css`。
 
-已确认 tag `1.9.2` 的 GitHub Actions 成功，Release 包含 `main.js`、`manifest.json`、`styles.css` 三个附件。
-下一步用 Obsidian 账号登录 Community 开发者后台、连接 GitHub、添加本仓库并提交。
+1.9.3 的 GitHub Actions 运行与 Release 结果待发布后确认。
+下一步用 Obsidian 账号登录 Community 开发者后台，在 1.9.2 的审核条目上更新版本、重新提交。

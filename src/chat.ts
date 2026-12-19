@@ -82,14 +82,10 @@ function asRecord(value: unknown): Record<string, unknown> {
 		: {};
 }
 
-function cleanText(value: unknown, maxLength: number): string {
-	return typeof value === "string" ? value.slice(0, maxLength) : "";
-}
-
 let chatIdCounter = 0;
 
 export function newChatId(prefix = "chat"): string {
-	const cryptoApi = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
+	const cryptoApi = typeof window === "undefined" ? undefined : window.crypto;
 	if (cryptoApi?.randomUUID) return `${prefix}-${cryptoApi.randomUUID()}`;
 	chatIdCounter += 1;
 	return `${prefix}-${Date.now().toString(36)}-${chatIdCounter.toString(36)}-${Math.random()
@@ -276,7 +272,7 @@ export function deleteConversation(store: ChatStore, id: string): boolean {
 
 export function conversationTitleFromText(text: string, maxLength = 28): string {
 	const clean = String(text ?? "")
-		.replace(/[#>*_`~\[\]()]/g, " ")
+		.replace(/[#>*_`~[\]()]/g, " ")
 		.replace(/\s+/g, " ")
 		.trim();
 	if (!clean) return DEFAULT_CHAT_TITLE;

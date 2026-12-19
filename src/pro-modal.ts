@@ -124,7 +124,7 @@ export class VideoNotesProModal extends Modal {
 				void this.submit();
 			}
 		});
-		this.feedbackEl = contentEl.createEl("div", {
+		this.feedbackEl = contentEl.createDiv({
 			cls: "vn-pro-feedback",
 			attr: { "aria-live": "polite" },
 		});

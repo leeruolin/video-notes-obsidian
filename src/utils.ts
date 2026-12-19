@@ -16,8 +16,8 @@ export interface CitationContext {
 }
 
 const SCHEME_URL = /https?:\/\/[^\s<>"'\u3000，。！？；、）】》]+/i;
-const BARE_URL = /^(?:www\.)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?::\d+)?(?:[\/?#][^\s]*)?$/i;
-const LOCAL_URL = /^(?:localhost|127\.0\.0\.1)(?::\d+)?(?:[\/?#][^\s]*)?$/i;
+const BARE_URL = /^(?:www\.)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?::\d+)?(?:[/?#][^\s]*)?$/i;
+const LOCAL_URL = /^(?:localhost|127\.0\.0\.1)(?::\d+)?(?:[/?#][^\s]*)?$/i;
 
 function countCharacter(value: string, character: string): number {
 	let count = 0;
@@ -268,7 +268,7 @@ export function wrapSelectionAsTimestampLink(
 	const label = selection
 		.trim()
 		.replace(/\r?\n/g, " ")
-		.replace(/([\\\[\]])/g, "\\$1");
+		.replace(/([\\[\]])/g, "\\$1");
 	if (!label) return "";
 	return `[${label}](${buildTimestampUrl(url, seconds)})`;
 }
@@ -314,8 +314,11 @@ export function normaliseScreenshotFolder(input: unknown): string {
 	}
 	const cleaned = pieces
 		.map((piece) =>
-			piece
-				.replace(/[<>:"|?*\u0000-\u001f]/g, "-")
+			Array.from(piece, (character) => {
+				const code = character.charCodeAt(0);
+				return code <= 0x1f || '<>:"|?*'.includes(character) ? "-" : character;
+			})
+				.join("")
 				.replace(/[. ]+$/g, "")
 				.trim(),
 		)

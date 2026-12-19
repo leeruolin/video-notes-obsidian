@@ -358,7 +358,7 @@ function escapeHtml(value: string): string {
 }
 
 function escapeMdLabel(value: string): string {
-	return value.replace(/\[([^\]]*)\]\(([^)]*)\)/g, "$1").replace(/[\[\]<>]/g, "");
+	return value.replace(/\[([^\]]*)\]\(([^)]*)\)/g, "$1").replace(/[<>[\]]/g, "");
 }
 
 export interface AppliedResearchQuotes {

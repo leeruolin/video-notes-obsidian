@@ -77,7 +77,7 @@ interface ElectronRemoteModule {
 
 function getRemoteWebContents(webview: WebviewTag): RemoteWebContents | null {
 	try {
-		const electron = require("electron") as ElectronRemoteModule;
+		const electron = window.require("electron") as ElectronRemoteModule;
 		return electron.remote?.webContents?.fromId(webview.getWebContentsId()) ?? null;
 	} catch {
 		return null;
@@ -475,7 +475,7 @@ export class VideoNotesView extends ItemView {
 			const size = image.getSize();
 			const seconds = target.captureTime ?? target.currentTime ?? this.video.currentTime ?? 0;
 			return {
-				data: copy.buffer as ArrayBuffer,
+				data: copy.buffer,
 				seconds: Number.isFinite(seconds) ? Math.max(0, seconds) : 0,
 				width: size.width,
 				height: size.height,
@@ -655,15 +655,21 @@ export class VideoNotesView extends ItemView {
 			text: "−10s",
 			attr: { type: "button", "aria-label": "后退 10 秒" },
 		});
-		this.skipBackEl.addEventListener("click", () => this.skipBy(this.plugin.settings.seekStep * -1));
+		this.skipBackEl.addEventListener("click", () => {
+			void this.skipBy(this.plugin.settings.seekStep * -1);
+		});
 		this.playButtonEl = this.makeIconButton(cluster, "play", "播放", "vn-play-btn");
-		this.playButtonEl.addEventListener("click", () => this.togglePlay());
+		this.playButtonEl.addEventListener("click", () => {
+			void this.togglePlay();
+		});
 		this.skipForwardEl = cluster.createEl("button", {
 			cls: "vn-skip vn-skip-forward",
 			text: "+10s",
 			attr: { type: "button", "aria-label": "前进 10 秒" },
 		});
-		this.skipForwardEl.addEventListener("click", () => this.skipBy(this.plugin.settings.seekStep));
+		this.skipForwardEl.addEventListener("click", () => {
+			void this.skipBy(this.plugin.settings.seekStep);
+		});
 		this.speedSelectEl = cluster.createEl("select", {
 			cls: "vn-speed",
 			attr: { "aria-label": "播放速度" },
@@ -1112,10 +1118,10 @@ export class VideoNotesView extends ItemView {
 			}
 		} else {
 			if (this.extraRateOptionEl) this.extraRateOptionEl.remove();
-			const option = document.createElement("option");
-			option.value = String(rate);
-			option.textContent = `${rate}×`;
-			this.speedSelectEl.appendChild(option);
+			const option = this.speedSelectEl.createEl("option", {
+				text: `${rate}×`,
+				attr: { value: String(rate) },
+			});
 			this.extraRateOptionEl = option;
 		}
 		if (this.speedSelectEl.value !== String(rate)) this.speedSelectEl.value = String(rate);
@@ -1224,7 +1230,7 @@ export class VideoNotesView extends ItemView {
 
 	private ensureWebview(): WebviewTag {
 		if (this.webviewEl) return this.webviewEl;
-		const wv = document.createElement("webview") as WebviewTag;
+		const wv = createEl("webview" as keyof HTMLElementTagNameMap) as unknown as WebviewTag;
 		wv.className = "vn-webview";
 		wv.setAttribute("partition", this.plugin.getWebviewPartition());
 		wv.setAttribute("webpreferences", "nodeIntegration=no,contextIsolation=yes");
