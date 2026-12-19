@@ -1,6 +1,6 @@
 # 上线 Obsidian Community 清单
 
-状态：**1.9.3 已由 GitHub Actions 发布（运行 50420278768 成功，`main` `efbc760`、tag `1.9.3`）；待用 Obsidian 账号在 Community 开发者后台更新条目并重新提交审核**（2026-12-19）。
+状态：**1.9.3 已由 GitHub Actions 发布（运行 50420278768 成功，`main` `efbc760`、tag `1.9.3`），并已通过 Community 自动审核；[Community 目录](https://community.obsidian.md/plugins/video-side-notes) 的 Current version 已显示 1.9.3**（2026-12-19）。
 
 > 2026-12-19 修复：Community 提交提示“插件 ID 不允许”，因此 1.9.1 起把插件 ID 从
 > `video-notes-obsidian` 改为 `video-side-notes`，并同步更新 `package.json`、`versions.json`、
@@ -55,11 +55,13 @@
   [GitHub Actions 运行 50420278768](https://github.com/leeruolin/video-notes-obsidian/actions/runs/50420278768)
   成功，[Release 1.9.3](https://github.com/leeruolin/video-notes-obsidian/releases/tag/1.9.3) 的三个附件
   `main.js`、`manifest.json`、`styles.css` 与本机构建逐字节一致。
+- [x] Obsidian Community 自动审核通过：<https://community.obsidian.md/plugins/video-side-notes> 显示
+  **Current version 1.9.3**、**Compatible with Obsidian 1.7.2**（2026-12-19 检查）。
 
-## 还需要账号持有人执行
+## 仍需账号持有人处理
 
-1. **Obsidian Community**：用 Obsidian 账号登录 <https://community.obsidian.md>，
-   在开发者后台连接 GitHub、添加插件，填写仓库地址并提交审核。
+1. **Obsidian Community**：1.9.3 的自动审核已通过，目录已将 Current version 更新为 1.9.3，无需再次提交。
+   如开发者后台仍显示旧提示，刷新 <https://community.obsidian.md> 查看最新状态。
 2. **收款渠道和购买方式**：已配置作者的**支付宝**收款码（¥20，收款方 `林sir(**林)`），
    不走爱发电。源图位于 `docs/alipay-qr.jpg`，插件通过 `src/pro-payment.ts` 内嵌 data URL
    显示，`src/pro-config.json` 中 `paymentPayee` 为收款方说明。
@@ -85,10 +87,10 @@
   （`src/pro-config.json` 的 `product`，`scripts/license.mjs` 会自动读取）；1.9.0 生成的旧标识
   `video-notes-obsidian` 授权码不会被 1.9.1 接受。此前尚未正式开卖，没有已售授权码需要迁移。
 - 使用**支付宝**收款，买家在转账备注中留邮箱，作者核对到账后发授权码到该邮箱，售后通过邮件联系。
-  收款码已嵌入插件；GitHub 仓库与 Release 已上线，Obsidian Community 的 1.9.2 提交未通过自动审核，
-  因此**尚未通过 Obsidian Community 审核，也尚未正式开卖**。
+  收款码已嵌入插件；GitHub 仓库与 Release 已上线，Community 目录已显示当前版本 1.9.3（自动审核通过）。
+  真实付款流程尚待作者核验。
 
 ## 提交后的维护
 
 - 每个新版本更新 `manifest.json`、`package.json`、`versions.json` 和 README，重新构建并打新 tag。
-- 审核通过后把 README 中的“审核正在进行中”改为社区目录安装说明，补上目录链接。
+- 已把 README 中的审核状态改为 [Obsidian Community 目录](https://community.obsidian.md/plugins/video-side-notes) 安装说明（当前版本 1.9.3）。
