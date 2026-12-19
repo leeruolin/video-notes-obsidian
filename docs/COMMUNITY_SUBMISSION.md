@@ -1,6 +1,6 @@
 # Obsidian Community 提交资料（草稿）
 
-状态：**`1.9.2` 的显示名修复已完成本地构建，待推送并确认 `1.9.2` Release；尚未通过社区审核**。下一步用 Obsidian 账号登录
+状态：**`1.9.2` 已发布（tag `1.9.2` 的 [GitHub Actions 运行 50417408105](https://github.com/leeruolin/video-notes-obsidian/actions/runs/50417408105) 成功，[Release 1.9.2](https://github.com/leeruolin/video-notes-obsidian/releases/tag/1.9.2) 已上线）；尚未通过社区审核**。下一步用 Obsidian 账号登录
 <https://community.obsidian.md>，在插件开发者后台填写并提交本仓库。
 
 ## 基本信息
@@ -44,9 +44,9 @@ AI 对话与长期记忆）和学习日报 / 周报 / 月报。核心浏览与�
 - 联网场景均为用户操作触发：打开用户指定的网页、用户配置的 AI 服务商 API，
   以及 Pro 用户开启联网查证时搜索可信站点。搜索词是学习笔记的短摘要。
 - 网页视频由桌面端内嵌浏览器渲染，适用 `isDesktopOnly: true`。
-- 公开仓库、手动安装包与支付宝收款码已准备好；`1.9.2` Release 尚待推送确认，
+- 公开仓库、`1.9.2` Release、手动安装包与支付宝收款码已准备好；
   Obsidian Community 提交及真实付款核验仍待完成。
 - 发布附件必须且只需：`main.js`、`manifest.json`、`styles.css`。
 
-推送 tag `1.9.2` 后由 GitHub Actions 自动测试、构建并创建 Release（附件为 `main.js`、`manifest.json`、`styles.css`）。
+已确认 tag `1.9.2` 的 GitHub Actions 成功，Release 包含 `main.js`、`manifest.json`、`styles.css` 三个附件。
 下一步用 Obsidian 账号登录 Community 开发者后台、连接 GitHub、添加本仓库并提交。
