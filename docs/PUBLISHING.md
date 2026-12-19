@@ -1,6 +1,6 @@
 # 上线 Obsidian Community 清单
 
-状态：**1.9.3 已构建，待提交版本 tag 并发布**（2026-12-19）。1.9.2 未通过 Community 自动审核，1.9.3 已修复相关问题；发布后补记 Actions 运行号和 Release 链接。
+状态：**1.9.3 已由 GitHub Actions 发布（运行 50420278768 成功，`main` `efbc760`、tag `1.9.3`）；待用 Obsidian 账号在 Community 开发者后台更新条目并重新提交审核**（2026-12-19）。
 
 > 2026-12-19 修复：Community 提交提示“插件 ID 不允许”，因此 1.9.1 起把插件 ID 从
 > `video-notes-obsidian` 改为 `video-side-notes`，并同步更新 `package.json`、`versions.json`、
@@ -51,8 +51,10 @@
 - [x] `npm test`、`npm run typecheck`、`npm run build` 通过；自动测试 133 项。
 - [x] `.github/workflows/release.yml`：推送版本 tag 后自动测试、构建并创建 GitHub Release。
 - [x] Pro 授权层：¥20 买断、离线 VNPRO1 授权码、免费 / Pro 门禁、设置页状态与解锁窗口。
-- [x] 公开仓库 <https://github.com/leeruolin/video-notes-obsidian> 的 `main` 已包含 1.9.3 修复；
-  GitHub Actions 运行与 Release 1.9.3 的验证结果将在发布后补记。
+- [x] 公开仓库 <https://github.com/leeruolin/video-notes-obsidian> 已推送 `main`（`efbc760`）和 tag `1.9.3`；
+  [GitHub Actions 运行 50420278768](https://github.com/leeruolin/video-notes-obsidian/actions/runs/50420278768)
+  成功，[Release 1.9.3](https://github.com/leeruolin/video-notes-obsidian/releases/tag/1.9.3) 的三个附件
+  `main.js`、`manifest.json`、`styles.css` 与本机构建逐字节一致。
 
 ## 还需要账号持有人执行
 

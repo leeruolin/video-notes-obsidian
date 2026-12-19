@@ -1,7 +1,7 @@
 # Obsidian Community 提交资料（草稿）
 
-状态：**`1.9.2` 已提交至 Community 开发者后台，但未通过 2026-12-19 的自动审核；`1.9.3` 已修复，待发布后重新提交审核**。
-下一步用 Obsidian 账号登录 <https://community.obsidian.md>，在插件开发者后台更新条目并重新提交本仓库。
+状态：**`1.9.2` 未通过 2026-12-19 的 Community 自动审核；`1.9.3` 已发布（[GitHub Actions 运行 50420278768](https://github.com/leeruolin/video-notes-obsidian/actions/runs/50420278768) 成功，[Release 1.9.3](https://github.com/leeruolin/video-notes-obsidian/releases/tag/1.9.3) 已上线），待重新提交审核**。下一步用 Obsidian 账号登录
+<https://community.obsidian.md>，在插件开发者后台更新条目并重新提交本仓库。
 
 ## 基本信息
 
@@ -48,9 +48,10 @@ AI 对话与长期记忆）和学习日报 / 周报 / 月报。核心浏览与�
 - 联网场景均为用户操作触发：打开用户指定的网页、用户配置的 AI 服务商 API，
   以及 Pro 用户开启联网查证时搜索可信站点。搜索词是学习笔记的短摘要。
 - 网页视频由桌面端内嵌浏览器渲染，适用 `isDesktopOnly: true`。
-- 公开仓库、`1.9.3` Release、手动安装包与支付宝收款码已准备好；
+- 公开仓库、`1.9.3` Release、手动安装包与支付宝收款码已上线；
   Obsidian Community 重新提交及真实付款核验仍待完成。
 - 发布附件必须且只需：`main.js`、`manifest.json`、`styles.css`。
 
-1.9.3 的 GitHub Actions 运行与 Release 结果待发布后确认。
+已确认 tag `1.9.3` 的 GitHub Actions 运行 50420278768 成功，Release 包含
+`main.js`、`manifest.json`、`styles.css` 三个附件，且与本机构建逐字节一致。
 下一步用 Obsidian 账号登录 Community 开发者后台，在 1.9.2 的审核条目上更新版本、重新提交。
