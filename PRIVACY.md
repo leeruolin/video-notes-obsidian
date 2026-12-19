@@ -9,7 +9,7 @@ advertising data.**
 ## Stored on your device
 
 The plugin stores the following inside your vault, in
-`.obsidian/plugins/video-notes-obsidian/data.json` unless noted otherwise:
+`.obsidian/plugins/video-side-notes/data.json` unless noted otherwise:
 
 - plugin settings, including API endpoints, model names, API keys, and a Pro
   license key you enter;

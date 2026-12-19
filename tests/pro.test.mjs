@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { before, describe, test } from "node:test";
 import { importTs } from "./helpers.mjs";
 
 let pro;
 let proPayment;
+const root = new URL("../", import.meta.url);
+const readJson = (name) => JSON.parse(readFileSync(new URL(name, root), "utf8"));
 
 before(async () => {
 	pro = await importTs("src/pro.ts");
@@ -65,7 +68,7 @@ describe("offline Pro unlock codes", () => {
 
 	test("the selling price is pinned to the configured CNY price", () => {
 		assert.equal(pro.PRO_PRICE_CNY, 20);
-		assert.equal(pro.PRO_PRODUCT_ID, "video-notes-obsidian");
+		assert.equal(pro.PRO_PRODUCT_ID, "video-side-notes");
 		assert.equal(pro.PRO_PAYMENT_PAYEE, "林sir(**林)");
 	});
 
@@ -74,5 +77,17 @@ describe("offline Pro unlock codes", () => {
 		const bytes = Buffer.from(proPayment.PRO_ALIPAY_QR_DATA_URL.split(",", 2)[1], "base64");
 		assert.deepEqual([...bytes.subarray(0, 2)], [0xff, 0xd8]);
 		assert.ok(bytes.length > 10_000, "the QR asset should not be an empty placeholder");
+	});
+});
+
+describe("release metadata", () => {
+	test("the Obsidian plugin id and version stay in sync across release files", () => {
+		const manifest = readJson("manifest.json");
+		const pkg = readJson("package.json");
+		const versions = readJson("versions.json");
+		assert.equal(manifest.id, "video-side-notes");
+		assert.equal(manifest.id, pro.PRO_PRODUCT_ID);
+		assert.equal(manifest.version, pkg.version);
+		assert.equal(versions[manifest.version], manifest.minAppVersion);
 	});
 });
