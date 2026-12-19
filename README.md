@@ -2,23 +2,20 @@
 
 ## English overview
 
-**Video Side Notes** puts a web video in your Obsidian sidebar so you can watch and write Markdown notes side by side. Add timestamped links, capture screenshots, save favorite pages, switch to audio-only mode, and review your study time with daily, weekly, or monthly reports. Optional Pro unlocks an AI study assistant, courseware generation, note organization with undo, verified research citations, and tools that read or edit notes with your permission. The plugin is desktop-only.
+**Video Side Notes** puts a web video in your Obsidian sidebar so you can watch and write Markdown notes side by side. Add timestamped links, capture screenshots, save favorite pages, switch to audio-only mode, review your study time with daily, weekly, or monthly reports, and use the built-in AI study assistant: courseware generation, note organization with undo, verified research citations, and tools that read or edit notes with your permission. **All features are free.** The plugin is desktop-only.
 
-Download the latest [`video-side-notes` release zip](release/video-side-notes-1.9.3.zip), extract it into `<vault>/.obsidian/plugins/video-side-notes/`, and enable **Video Side Notes** in Obsidian's Community plugins settings. The plugin id is `video-side-notes`; the repository URL remains <https://github.com/leeruolin/video-notes-obsidian>. See the [privacy policy](PRIVACY.md) for data handling and network requests.
+Download the latest [`video-side-notes` release zip](release/video-side-notes-1.9.4.zip), extract it into `<vault>/.obsidian/plugins/video-side-notes/`, and enable **Video Side Notes** in Obsidian's Community plugins settings. The plugin id is `video-side-notes`; the repository URL remains <https://github.com/leeruolin/video-notes-obsidian>. See the [privacy policy](PRIVACY.md) for data handling and network requests.
 
 在 Obsidian 侧栏里一边看网页视频，一边在 Markdown 笔记里记下带时间戳的笔记，还能把视频放到左边、一键截图插入，并收藏常用网页随时打开。内置 AI 学习助手可以把视频语音转成课件、整理你的碎片笔记，并把你的记录与 AI 课件合并成带来源标记的复习计划；也可以只听声音、隐藏视频画面。整理笔记时先原样重组、不擅自扩写；可按需联网查证，把经过逐字校验的来源用行内小字标在相关句子旁；整理结果可一键撤销，提示词也可以自己补充。**AI 对话**保留多个对话、保存跨对话长期记忆，并在你授权后让 AI 读取、搜索、追加、替换或新建库里的笔记。**学习记录**会自动累计实际播放时间，按日、周、月或自选日期生成学习日报、周报、月报；课程标题取自所看的视频标题，多 P 视频的学习内容为每一 P 的标题。
 
-![Obsidian 桌面端](https://img.shields.io/badge/Obsidian-Desktop-7c3aed) ![版本](https://img.shields.io/badge/version-1.9.3-5b8def) ![平台](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-informational)
+![Obsidian 桌面端](https://img.shields.io/badge/Obsidian-Desktop-7c3aed) ![版本](https://img.shields.io/badge/version-1.9.4-5b8def) ![平台](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-informational)
 
-## 免费版与 Pro（¥20 买断）
+## 全部功能免费
 
-- **免费版**：侧栏网页视频、播放控制、左右切换、时间戳、截图、页面收藏与 Obsidian 书签同步、仅音频、观看记录与续播。
-- **Pro 版：¥20 一次性买断**。解锁 **学习日报 / 周报 / 月报** 与 **全部 AI 功能**（AI 课件、整理我的笔记与撤销整理、自定义提示词、联网查证、AI 对话与长期记忆、AI 笔记工具、阶段学习计划）。
-- Pro 使用**离线授权码**：购买后在 **设置 → 视频旁注 Pro → 输入 Pro 授权码** 粘贴即可，不绑定设备，不需要登录作者服务器，插件也不会把授权码发送出去。没有授权时点击 Pro 功能会打开验证窗口；已有授权可随时在设置里移除。
-- 授权码的校验算法公开在源码中（`src/pro.ts`），这是方便开源插件履行付费承诺的解锁门槛，不是强 DRM；Code 与授权码也不会包含你的支付信息。
-- Pro 使用**支付宝**扫码付款（¥20 一次性买断）：打开 **设置 → 视频旁注 Pro → 输入 Pro 授权码**，窗口内直接显示收款码。**付款时请在转账备注中填写你的邮箱**，作者核对到账后会把授权码发送到该邮箱；售后也请直接回复那封邮件。授权码本地验证，不绑定设备。[上架清单](docs/PUBLISHING.md)记录了上线步骤和待办。
-
-![视频旁注 Pro 授权窗口：支付宝扫码 ¥20，收款方 林sir(**林)](docs/pro-payment.png)
+- **全部功能免费开放**：侧栏网页视频、播放控制、左右切换、时间戳、截图、页面收藏与 Obsidian 书签同步、仅音频、观看记录与续播、学习日报 / 周报 / 月报，以及全部 AI 功能（AI 课件、整理我的笔记与撤销整理、自定义提示词、联网查证、AI 对话与长期记忆、AI 笔记工具、阶段学习计划）都不需要付费、订阅或授权码。
+- **1.9.4 起移除 Pro 授权**：不再有 Pro 授权码、购买窗口或支付宝收款码；升级后直接使用全部功能，旧版本保存在 `data.json` 中的授权码设置会被自动忽略。
+- AI 功能仍使用你自己的 API 地址、Key 和模型，插件不内置模型或 API 额度，费用由你选择的 API 服务商收取。
+- 如果 Video Side Notes 对你有帮助，欢迎到 [GitHub 仓库](https://github.com/leeruolin/video-notes-obsidian) 点一个 Star 或把它分享给需要的人，这是对作者最好的支持。上线记录见 [上架清单](docs/PUBLISHING.md)。
 
 ## 功能
 
@@ -48,9 +45,9 @@ Download the latest [`video-side-notes` release zip](release/video-side-notes-1.
 
 ## 安装
 
-当前版本可手动安装，也已上架 [Obsidian Community 目录](https://community.obsidian.md/plugins/video-side-notes)（当前版本 1.9.3）。
+当前版本可手动安装，也已上架 [Obsidian Community 目录](https://community.obsidian.md/plugins/video-side-notes)（当前版本 1.9.4）。
 
-1. 下载 [video-side-notes-1.9.3.zip](release/video-side-notes-1.9.3.zip) 并解压到仓库的 `.obsidian/plugins/` 目录。
+1. 下载 [video-side-notes-1.9.4.zip](release/video-side-notes-1.9.4.zip) 并解压到仓库的 `.obsidian/plugins/` 目录。
    解压后应当是：
 
    ```text
@@ -80,6 +77,8 @@ cp main.js manifest.json styles.css \
 > **1.9.2 名称更正**：Obsidian Community 要求 `manifest.json` 的 `name` 使用 Basic Latin 字符，因此 1.9.2 起插件展示名为 **Video Side Notes**（`id` 仍为 `video-side-notes`）；中文说明和界面文案中的“视频旁注”保留。
 
 > **1.9.3 审核修复**：修正清单描述、设置页标题写法、兼容 API 声明和卸载时分离视图等问题；最低支持版本改为 Obsidian 1.7.2。`manifest.json` 的 `description` 改为英文，README 增补了英文简介。
+
+> **1.9.4 全部功能免费**：移除 Pro 授权码、解锁窗口与购买入口，学习报告和全部 AI 功能直接开放；AI 功能仍使用你自己配置的 API。
 
 > **从 1.9.0 及更早版本升级**：Obsidian Community 不接受旧插件 ID `video-notes-obsidian`，自 1.9.1 起插件 ID 为 `video-side-notes`；仓库地址仍为 <https://github.com/leeruolin/video-notes-obsidian>。请把 `.obsidian/plugins/video-notes-obsidian/` 文件夹重命名为 `video-side-notes`，其中的 `data.json` 会保留原有设置、收藏和学习记录，然后重新加载 Obsidian 并启用插件。
 
@@ -168,7 +167,7 @@ cp main.js manifest.json styles.css \
 
 ### 7. AI 学习助手
 
-> **Pro 功能。** 未解锁时点击这里的 AI 按钮会打开 Pro 验证窗口；底部学习记录仍可免费自动计时。
+> **1.9.4 起全部免费**：AI 学习助手无需授权码，直接使用你自己的 API 配置即可。
 
 AI 功能使用 **设置 → 视频旁注设置 → AI Agent** 中配置的接口。**AI 服务商** 有两种选择：
 
@@ -208,7 +207,7 @@ AI 功能使用 **设置 → 视频旁注设置 → AI Agent** 中配置的接�
 
 ### 9. 学习日报、周报与月报
 
-> **Pro 功能。** 自动记录学习时间不受限；打开学习记录窗口、查看与保存日报 / 周报 / 月报 / 自选报告需要 Pro 授权。
+> **1.9.4 起全部免费**：打开学习记录窗口、查看与保存日报 / 周报 / 月报 / 自选报告不需要授权。
 
 1. 正常播放网页视频即可，插件会约每 0.5 秒检查一次 `video.paused`，只在视频**实际播放**时累计时间。暂停、切到别的页面或关闭 Obsidian 后不计时；时间按本地日期归入当天。可以在 **设置 → 视频旁注设置 → 学习记录** 关闭自动记录，已有数据不会被删除。
 2. 点侧栏的 **学习记录**，或运行命令 **“视频旁注：学习记录：打开学习日报与周报”**。窗口顶部有 **日报 / 周报 / 月报 / 自定义** 四个页签，可用左右箭头切换日期，或点 **今天** 回到今天。
@@ -228,7 +227,6 @@ AI 功能使用 **设置 → 视频旁注设置 → AI Agent** 中配置的接�
 
 | 设置 | 说明 | 默认值 |
 | --- | --- | --- |
-| Pro 授权码 | 离线 VNPRO1 授权码；输入并保存后解锁学习报告与全部 AI 功能 | 空 |
 | 视频侧栏位置 | 视频放在笔记右侧还是左侧；移动时保留播放进度 | 右侧 |
 | 时间戳格式 | 链接 / 纯文本 / 自定义模板 | 时间戳链接 |
 | 自定义模板 | 支持 `{time}` `{seconds}` `{url}` `{title}` | `[{time}]({url})` |
@@ -287,7 +285,7 @@ AI 功能使用 **设置 → 视频旁注设置 → AI Agent** 中配置的接�
 - 观看记录、设置保存、关闭侧栏后重新打开的视频与进度恢复。
 - 学习记录：在隔离的 Obsidian 1.12.7 测试仓库用本地视频实测了实际播放计时（每约 0.5 秒累计，暂停即停）、关闭自动记录后不再计时、重新加载后数据仍在；日报 / 周报 / 月报 / 自定义日期切换、多 P 学习内容、保存 Markdown、重复保存不重复插入、非法日期区间提示和保存为学习记录后的文件内容均已验证。
 - 联网查证基础能力：用真实 Bing HTML 搜索结果验证了查询构造、结果解析和白名单过滤（实测拿到 4 条白名单候选）；摘要逐字校验、伪造引文剔除和 HTML 转义由单元测试覆盖。**未在真实仓库上端到端验证不同网络下的 Bing 反爬 / 限流页面版式**，失败时插件会退化为不联网整理。
-- 自动测试：**130 项通过**（URL / 时间戳处理、html bridge、页面收藏与书签 URI、截图与侧栏设置、AI 输出处理与来源提取、整理块撤销、自定义提示词、联网摘要解析与逐字引用校验、音频录制/转写、DeepSeek ASR 端点与 WAV 分片、学习时长统计、日报 / 周报 / 月报生成、多 P 识别、报告保存、数据迁移与 Pro 授权 / 支付宝收款码等）。
+- 自动测试：**128 项通过**（URL / 时间戳处理、html bridge、页面收藏与书签 URI、截图与侧栏设置、AI 输出处理与来源提取、整理块撤销、自定义提示词、联网摘要解析与逐字引用校验、音频录制/转写、DeepSeek ASR 端点与 WAV 分片、学习时长统计、日报 / 周报 / 月报生成、多 P 识别、报告保存、数据迁移与发布元数据等）。
 
 当前环境无法访问 YouTube，所以 YouTube 的播放和链接生成的代码路径虽然已按通用 HTML5 `<video>` 实现，但**没有完成端到端实测**。Vimeo 同样按通用 HTML5 `<video>` 处理并生成了时间参数，未做端到端实测。不同地区的网站可用性、是否需要登录、页面结构改版都可能影响内嵌播放。
 
@@ -314,7 +312,7 @@ AI 功能使用 **设置 → 视频旁注设置 → AI Agent** 中配置的接�
 ```bash
 npm install
 npm run typecheck   # TypeScript 检查
-npm test            # node:test 自动测试（130 项）
+npm test            # node:test 自动测试（128 项）
 npm run build       # 类型检查 + 生产构建，生成 main.js
 npm run dev         # esbuild watch（开发时复制到测试仓库的插件目录）
 ```
@@ -336,13 +334,10 @@ src/
   chat-modal.ts AI 对话对话框：多对话、记忆编辑、工具调用循环与操作展示
   learning.ts 学习活动统计：按真实播放时间采样、多 P 学习内容、日报 / 周报 / 月报 / 自选范围报告与保存块
   learning-report-modal.ts 学习记录窗口：日期切换、报告预览、复制与保存
-  pro.ts      Pro 离线授权码生成与校验、价格与购买入口常量
-  pro-modal.ts Pro 解锁窗口：功能说明、授权码输入与移除
   note-tools.ts AI 笔记工具定义、参数解析、路径校验和只读 / 修改工具说明
   utils.ts    URL 归一化、时间格式、站点识别、引用文本
   types.ts    设置、视频信息与 webview 类型
-scripts/license.mjs 作者本地签发 Pro 授权码的命令行工具（不打包进插件）
-tests/        URL / bridge / 页面收藏 / AI 输出 / 联网查证 / 音频转写 / AI 对话与笔记工具 / 学习记录 / Pro 授权自动测试
+tests/        URL / bridge / 页面收藏 / AI 输出 / 联网查证 / 音频转写 / AI 对话与笔记工具 / 学习记录 / 发布元数据自动测试
 styles.css    侧栏界面样式（浅色 / 深色主题）
 manifest.json 插件清单
 main.js       构建产物（发布时需要）
@@ -351,7 +346,7 @@ main.js       构建产物（发布时需要）
 发布包在 `release/` 下：
 
 - `release/video-side-notes/`：可直接复制的插件文件夹。
-- `release/video-side-notes-1.9.3.zip`：便于传输和安装的压缩包。
+- `release/video-side-notes-1.9.4.zip`：便于传输和安装的压缩包。
 
 ## 故障排查
 
@@ -361,11 +356,10 @@ main.js       构建产物（发布时需要）
 - **点击时间戳打开了浏览器而不是跳转**：确认是在阅读视图点击、链接由插件当前版本生成，并且链接带有可识别的时间参数（`t=`、YouTube 的 `start=`，或 `#t=`）。
 - **截图插入失败 / 没有看到图片**：确认视频正在侧栏中且画面可见，并先把编辑光标放到一篇 Markdown 笔记里。截图文件放在设置指定的文件夹（默认 `视频截图/`）；如果图谱里还没显示，请等 Obsidian 刷新文件列表。
 - **切换侧栏后视频重新加载**：这是 Obsidian 重新挂载内嵌网页的正常现象；插件会恢复刚才的进度和播放状态。如果取不到进度，请先让视频开始播放一下再切换。
-- **看不到页面收藏菜单**：确认插件已是 1.9.3 并重新加载了 Obsidian；先打开一个网页，星标按钮才会可用。点击的是网址栏里的书签图标，不是页面标题栏里的星标。
-- **点了星标，但 Obsidian「书签」页没有出现**：确认核心插件 **书签** 已启用，插件已是 1.9.3 并重新加载了 Obsidian；若书签页一直开着但没刷新，可重新点一次星标。书签页里的同名条目就是当前网页的同步书签。
+- **看不到页面收藏菜单**：确认插件已是 1.9.4 并重新加载了 Obsidian；先打开一个网页，星标按钮才会可用。点击的是网址栏里的书签图标，不是页面标题栏里的星标。
+- **点了星标，但 Obsidian「书签」页没有出现**：确认核心插件 **书签** 已启用，插件已是 1.9.4 并重新加载了 Obsidian；若书签页一直开着但没刷新，可重新点一次星标。书签页里的同名条目就是当前网页的同步书签。
 - **整理后没有看到联网来源**：先确认设置里「整理时联网查证」已开启，并且整理的是你自己写的笔记（不是只有 AI 课件）。Bing 无结果、被限流或页面格式变化时会自动退化为离线整理；引用没有通过逐字校验也会被移除。侧栏状态会显示找到的候选数、采用数或移除条数。
 - **点「撤销整理」没有反应 / 撤错了**：撤销需要一个已打开的 Markdown 笔记，且当前没有正在运行的 AI 任务。它只移除当前笔记最后一个 AI 整理块；连续点会继续移除更早的整理块，不会撤销 AI 课件和学习计划，更不会改你自己的原文。撤销会直接修改当前笔记，请先备份或者确认要撤销。
-- **点学习记录或 AI 按钮后弹出「视频旁注 Pro」**：这是未授权时的正常提示。到 **设置 → 视频旁注 Pro → 输入 Pro 授权码** 粘贴购买时收到的 `VNPRO1...` 授权码并保存；也可以点「管理 Pro 授权码」打开验证窗口后保存。授权码在本地离线校验，不需要联网激活，不绑定设备。输入前后多出的空格或换行会被忽略，但不要改动码中的字符；提示无效时请确认复制完整、没有多复制其他文字，或联系作者重新核对订单。
 - **AI 按钮点击后提示先完成设置**：到 **设置 → 视频旁注设置 → AI Agent** 选择服务商。用 DeepSeek 时选择 **DeepSeek 官方 API** 并填 DeepSeek API Key；用其他服务时选 **OpenAI 兼容 / 其他服务**，填好 Chat Completions 地址、文本模型，做语音课件还要确认转写模型。
 - **AI 对话里 AI 看不到当前笔记 / 没有执行笔记操作**：确认对话框顶部「允许 AI 操作笔记」已开启，且所用的文本模型支持原生 tools / function calling。对话框右上角的「当前笔记」指的是你最近打开的 Markdown 笔记；省略路径的 `read_note`、`append_to_note`、`replace_in_note` 使用它。也可以在消息里给出笔记路径，或让 AI 用 `search_notes` 查找。每条工具操作的结果会列在 AI 回复下方，失败原因也会显示。
 - **AI 对话的长期记忆没有出现在新对话里**：先确认记忆已经点「保存记忆」，或在发送消息前等待草稿自动保存。新对话会带上当时已保存的长期记忆（最多 60 条，每条约 300 字）；模型也只能通过 `remember` 工具保存新的记忆。
@@ -379,4 +373,4 @@ main.js       构建产物（发布时需要）
 
 - 代码以 [MIT License](LICENSE) 开源。
 - 数据处理与外部网络请求（你配置的 AI 服务、可选 Bing 查证、内嵌网页）见 [隐私政策](PRIVACY.md)。
-- 当前版本（1.9.3）可在 [Obsidian Community 目录](https://community.obsidian.md/plugins/video-side-notes) 安装，也可通过本仓库的 Release 手动安装。上架记录见 [上架清单](docs/PUBLISHING.md)。
+- 当前版本（1.9.4）可在 [Obsidian Community 目录](https://community.obsidian.md/plugins/video-side-notes) 安装，也可通过本仓库的 Release 手动安装。上架记录见 [上架清单](docs/PUBLISHING.md)。

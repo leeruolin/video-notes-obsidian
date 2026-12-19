@@ -1,9 +1,9 @@
 {
 	"id": "video-side-notes",
 	"name": "Video Side Notes",
-	"version": "1.9.3",
+	"version": "1.9.4",
 	"minAppVersion": "1.7.2",
-	"description": "Watch web videos beside your notes with timestamps, screenshots, favorites, audio-only mode, and learning reports. Pro adds an AI study assistant with verified note tools.",
+	"description": "Watch web videos beside your notes with timestamps, screenshots, favorites, audio-only mode, learning reports, and an AI study assistant with verified note tools. All features are free.",
 	"author": "liruolin",
 	"isDesktopOnly": true
 }
