@@ -45,7 +45,7 @@ Download the latest [`video-side-notes` release zip](release/video-side-notes-1.
 
 ## 安装
 
-当前版本可手动安装，也已上架 [Obsidian Community 目录](https://community.obsidian.md/plugins/video-side-notes)（当前版本 1.9.4）。
+1.9.4 可从 [GitHub Release](https://github.com/leeruolin/video-notes-obsidian/releases/tag/1.9.4) 手动安装，也已上架 [Obsidian Community 目录](https://community.obsidian.md/plugins/video-side-notes)（目录自动审核后会更新；截至发布时目录显示 1.9.3）。
 
 1. 下载 [video-side-notes-1.9.4.zip](release/video-side-notes-1.9.4.zip) 并解压到仓库的 `.obsidian/plugins/` 目录。
    解压后应当是：
@@ -373,4 +373,4 @@ main.js       构建产物（发布时需要）
 
 - 代码以 [MIT License](LICENSE) 开源。
 - 数据处理与外部网络请求（你配置的 AI 服务、可选 Bing 查证、内嵌网页）见 [隐私政策](PRIVACY.md)。
-- 当前版本（1.9.4）可在 [Obsidian Community 目录](https://community.obsidian.md/plugins/video-side-notes) 安装，也可通过本仓库的 Release 手动安装。上架记录见 [上架清单](docs/PUBLISHING.md)。
+- 1.9.4 可通过本仓库的 [GitHub Release](https://github.com/leeruolin/video-notes-obsidian/releases/tag/1.9.4) 手动安装；[Obsidian Community 目录](https://community.obsidian.md/plugins/video-side-notes) 自动审核后会显示新版本。上架记录见 [上架清单](docs/PUBLISHING.md)。

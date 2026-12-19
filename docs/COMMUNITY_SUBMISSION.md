@@ -1,6 +1,6 @@
 # Obsidian Community 提交资料
 
-状态：**1.9.4「全部功能免费」已完成本地修改并测试通过，等待发布与目录更新。** 上一版 1.9.3 已通过 Community 自动审核（2026-12-19）。
+状态：**1.9.4「全部功能免费」已发布（GitHub Actions 运行 50444291332 成功，tag `1.9.4`，`main` `ee45c60`），等待 Community 目录自动刷新。** 上一版 1.9.3 已通过 Community 自动审核（2026-12-19）。
 
 ## 基本信息
 
@@ -37,3 +37,4 @@ AI 对话与长期记忆）和学习日报 / 周报 / 月报。自 1.9.4 起全�
 - 网页视频由桌面端内嵌浏览器渲染，适用 `isDesktopOnly: true`。
 - 发布附件必须且只需：`main.js`、`manifest.json`、`styles.css`。
 - 历史记录：1.9.1 修复插件 ID，1.9.2 修复插件名称，1.9.3 修复 Community 自动审核发现的问题，1.9.4 改为全部功能免费。
+- 1.9.4 已发布：[GitHub Actions 运行 50444291332](https://github.com/leeruolin/video-notes-obsidian/actions/runs/50444291332) 成功，[Release 1.9.4](https://github.com/leeruolin/video-notes-obsidian/releases/tag/1.9.4) 的三个附件 `main.js`、`manifest.json`、`styles.css` 与本机构建逐字节一致。

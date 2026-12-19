@@ -1,6 +1,6 @@
 # 上线 Obsidian Community 清单
 
-状态：**1.9.4「全部功能免费」已完成本地修改（128 项测试通过）、已构建并打包；等待提交、推送 tag 与确认 GitHub Release。** 上一版 1.9.3 已由 GitHub Actions 发布并通过 Community 自动审核（2026-12-19）。
+状态：**1.9.4「全部功能免费」已由 GitHub Actions 发布并创建 GitHub Release（运行 50444291332 成功，`main` `ee45c60`、tag `1.9.4`）；[Community 目录](https://community.obsidian.md/plugins/video-side-notes) 当时仍显示 Current version 1.9.3，等待自动审核 / 刷新。** 上一版 1.9.3 已通过 Community 自动审核（2026-12-19）。
 
 ## 本次变更：1.9.4 全部功能免费
 
@@ -33,7 +33,7 @@
 - [x] `npm test`（128 项全部通过）、`npm run typecheck`、`npm run build`。
 - [x] `.github/workflows/release.yml`：推送版本 tag 后自动测试、构建，并创建带三个必需附件的 GitHub Release。
 - [x] README 与 PRIVACY 改为全部功能免费；源码、测试、构建和文档中不再有付费门禁或购买入口。
-- [ ] 提交 `main`、推送 tag `1.9.4`，等待 GitHub Actions 成功并核对 Release 附件。
+- [x] 已推送 `main` 与 tag `1.9.4`；[GitHub Actions 运行 50444291332](https://github.com/leeruolin/video-notes-obsidian/actions/runs/50444291332) 成功，[Release 1.9.4](https://github.com/leeruolin/video-notes-obsidian/releases/tag/1.9.4) 非草稿、非预发布，三个附件与本地构建逐字节一致：`main.js`（204083 字节，sha256 `4459e04f240593cfcc9711f3ae724dce2e1c0d5ec20d66ff05c793803f025ff8`）、`manifest.json`（359 字节，sha256 `4d09fab921a21b67fba95b8171d5f1fd5da2a1e6d3d61e2a82e20f68edbe4195`）、`styles.css`（52183 字节，sha256 `58d6c166ebbd03f08250b89f3cabb7ca773775816c9173333bf1d9ddf2c021b7`）。手动安装包为 `release/video-side-notes-1.9.4.zip`。
 - [ ] 在 Community 目录确认当前版本更新为 1.9.4，并把目录标签确认为 Free。
 
 ## 提交后的维护
