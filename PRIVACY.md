@@ -1,8 +1,8 @@
-# Video Notes Privacy Policy
+# Video Side Notes Privacy Policy
 
 Last updated: 2026-12-19
 
-Video Notes (视频旁注) is a desktop Obsidian plugin. **It has no developer-operated
+Video Side Notes (视频旁注) is a desktop Obsidian plugin. **It has no developer-operated
 server, does not require an account, and collects no telemetry, analytics, or
 advertising data.**
 

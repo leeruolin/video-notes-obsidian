@@ -1,11 +1,16 @@
 # 上线 Obsidian Community 清单
 
-状态：**1.9.1 已由 GitHub Actions 发布（运行 50416031899 成功，`main` `97f0dcf`、tag `1.9.1`）；待用 Obsidian 账号在 Community 开发者后台提交审核**（2026-12-19）。
+状态：**1.9.2 的显示名修复已完成本地构建；待推送 tag `1.9.2` 并确认 GitHub Actions Release，之后用 Obsidian 账号在 Community 开发者后台更新条目并重新提交审核**（2026-12-19）。
 
 > 2026-12-19 修复：Community 提交提示“插件 ID 不允许”，因此 1.9.1 起把插件 ID 从
 > `video-notes-obsidian` 改为 `video-side-notes`，并同步更新 `package.json`、`versions.json`、
 > `src/pro-config.json` 的 Pro 产品标识、测试、README、PRIVACY 与 release 包。
 > 仓库 URL <https://github.com/leeruolin/video-notes-obsidian>、旧 tag `1.9.0` 和旧 Release 保留不变。
+
+> 2026-12-19 再次修复：Community 提示 “This name is not allowed in the directory”。原因是 manifest
+> `name` “视频旁注”不符合 [Manifest](https://docs.obsidian.md/manifest) 的命名规则（英文、仅 Basic Latin，
+> 不能含 Obsidian 或 Plugin，且必须唯一）。1.9.2 起 `name` 改为 `Video Side Notes`；`id`、
+> Pro 产品标识、仓库 URL 不变。1.9.1 的 tag / Release 保留。
 
 ## 官方规则与前置条件
 
@@ -13,7 +18,9 @@
   开发者后台连接 GitHub 并提交；目前不接受新的闭源插件。
 - 仓库需要 `LICENSE`、`README.md`、`manifest.json`、`versions.json` 和可构建的源码。
   本仓库已选 **MIT License**。
-- 发布 GitHub Release 时，**tag 必须与 `manifest.json` 的 `version` 完全一致**（例如 `1.9.1`，不加 `v`）；
+- `manifest.json` 的 `name` 必须符合 [Manifest 命名规则](https://docs.obsidian.md/manifest)：英文、仅 Basic Latin，
+  不能含 `Obsidian` 或 `Plugin`，不用 emoji / 特殊标点，并且全目录唯一。
+- 发布 GitHub Release 时，**tag 必须与 `manifest.json` 的 `version` 完全一致**（例如 `1.9.2`，不加 `v`）；
   Release 附件应包含 `main.js`、`manifest.json` 和 `styles.css`。
 - Obsidian Community 目录没有内置支付，支持在 README 中披露外部支付机制。
   可选标签：Free / Optional payments / Paid。免费开放核心功能并提供付费 Pro 功能时，
@@ -26,20 +33,19 @@
 
 ## 已完成的本地准备
 
-- [x] `manifest.json`：`id=video-side-notes`、`name=视频旁注`、`version=1.9.1`、
+- [x] `manifest.json`：`id=video-side-notes`、`name=Video Side Notes`、`version=1.9.2`、
   `isDesktopOnly=true`，描述已覆盖全部主要功能。
 - [x] 插件 ID 更正：`id=video-side-notes`（旧 `id=video-notes-obsidian` 被 Community 拒绝），
   Pro 产品标识 `video-side-notes`、安装目录 `.obsidian/plugins/video-side-notes/` 与 README / PRIVACY 同步。
-- [x] `versions.json` 包含 `1.9.1`；`main.js`、`manifest.json`、`styles.css` 同源构建。
+- [x] `versions.json` 包含 `1.9.2`；`main.js`、`manifest.json`、`styles.css` 同源构建。
 - [x] `README.md` 含安装、功能、隐私、验证环境和已知限制；`docs/` 有截图。
 - [x] `PRIVACY.md`；`LICENSE`（MIT）。
-- [x] `npm test`、`npm run typecheck`、`npm run build` 通过；自动测试 131 项。
+- [x] `npm test`、`npm run typecheck`、`npm run build` 通过；自动测试 132 项。
 - [x] `.github/workflows/release.yml`：推送版本 tag 后自动测试、构建并创建 GitHub Release。
 - [x] Pro 授权层：¥20 买断、离线 VNPRO1 授权码、免费 / Pro 门禁、设置页状态与解锁窗口。
-- [x] 公开仓库 <https://github.com/leeruolin/video-notes-obsidian> 已推送 `main`（`97f0dcf`）和 tag `1.9.1`；
-  [GitHub Actions 运行 50416031899](https://github.com/leeruolin/video-notes-obsidian/actions/runs/50416031899)
-  成功，[Release 1.9.1](https://github.com/leeruolin/video-notes-obsidian/releases/tag/1.9.1) 的三个附件
-  `main.js`、`manifest.json`、`styles.css` 与本机构建逐字节一致。
+- [ ] 公开仓库 <https://github.com/leeruolin/video-notes-obsidian> 待推送 `main` 和 tag `1.9.2`；
+  tag 会触发 GitHub Actions 自动测试、构建并创建 [Release 1.9.2](https://github.com/leeruolin/video-notes-obsidian/releases/tag/1.9.2)，
+  三个附件应与本机构建逐字节一致。
 
 ## 还需要账号持有人执行
 

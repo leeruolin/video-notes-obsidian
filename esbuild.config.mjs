@@ -3,7 +3,7 @@ import process from "node:process";
 import builtins from "builtin-modules";
 
 const banner = `/*
-Video Notes for Obsidian — 视频旁注
+Video Side Notes — 视频旁注
 This file is generated from src/ by esbuild. Do not edit it directly.
 */`;
 

@@ -1,5 +1,5 @@
 /*
-Video Notes for Obsidian — 视频旁注
+Video Side Notes — 视频旁注
 This file is generated from src/ by esbuild. Do not edit it directly.
 */
 "use strict";var Ut=Object.defineProperty;var En=Object.getOwnPropertyDescriptor;var An=Object.getOwnPropertyNames;var kn=Object.prototype.hasOwnProperty;var Tn=(i,t)=>{for(var e in t)Ut(i,e,{get:t[e],enumerable:!0})},xn=(i,t,e,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let r of An(t))!kn.call(i,r)&&r!==e&&Ut(i,r,{get:()=>t[r],enumerable:!(n=En(t,r))||n.enumerable});return i};var Cn=i=>xn(Ut({},"__esModule",{value:!0}),i);var Pr={};Tn(Pr,{default:()=>Ct});module.exports=Cn(Pr);var p=require("obsidian");var f=require("obsidian");var ae=String.raw`

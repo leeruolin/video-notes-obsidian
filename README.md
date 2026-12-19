@@ -1,8 +1,8 @@
-# 视频旁注 · Video Notes for Obsidian
+# Video Side Notes · 视频旁注
 
 在 Obsidian 侧栏里一边看网页视频，一边在 Markdown 笔记里记下带时间戳的笔记，还能把视频放到左边、一键截图插入，并收藏常用网页随时打开。内置 AI 学习助手可以把视频语音转成课件、整理你的碎片笔记，并把你的记录与 AI 课件合并成带来源标记的复习计划；也可以只听声音、隐藏视频画面。整理笔记时先原样重组、不擅自扩写；可按需联网查证，把经过逐字校验的来源用行内小字标在相关句子旁；整理结果可一键撤销，提示词也可以自己补充。**AI 对话**保留多个对话、保存跨对话长期记忆，并在你授权后让 AI 读取、搜索、追加、替换或新建库里的笔记。**学习记录**会自动累计实际播放时间，按日、周、月或自选日期生成学习日报、周报、月报；课程标题取自所看的视频标题，多 P 视频的学习内容为每一 P 的标题。
 
-![Obsidian 桌面端](https://img.shields.io/badge/Obsidian-Desktop-7c3aed) ![版本](https://img.shields.io/badge/version-1.9.1-5b8def) ![平台](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-informational)
+![Obsidian 桌面端](https://img.shields.io/badge/Obsidian-Desktop-7c3aed) ![版本](https://img.shields.io/badge/version-1.9.2-5b8def) ![平台](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-informational)
 
 ## 免费版与 Pro（¥20 买断）
 
@@ -44,7 +44,7 @@
 
 当前版本是手动安装（尚未提交到 Obsidian 社区插件目录）。
 
-1. 下载 [video-side-notes-1.9.1.zip](release/video-side-notes-1.9.1.zip) 并解压到仓库的 `.obsidian/plugins/` 目录。
+1. 下载 [video-side-notes-1.9.2.zip](release/video-side-notes-1.9.2.zip) 并解压到仓库的 `.obsidian/plugins/` 目录。
    解压后应当是：
 
    ```text
@@ -58,7 +58,7 @@
    ```
 
    如果 `.obsidian` 或 `plugins` 文件夹还不存在，可以手动创建。也可以直接复制 `release/video-side-notes/` 整个文件夹到 `plugins/` 下。
-2. 打开 Obsidian → **设置 → 第三方插件（社区插件）**，关闭“安全模式 / 受限模式”，然后在“已安装插件”里启用 **视频旁注**。
+2. 打开 Obsidian → **设置 → 第三方插件（社区插件）**，关闭“安全模式 / 受限模式”，然后在“已安装插件”里启用 **Video Side Notes**。
 3. 在左侧功能区点击 **视频旁注** 图标（显示器播放图标），或者在命令面板运行 **“视频旁注：打开视频旁注侧栏”**。
 
 也可以把 `main.js`、`manifest.json`、`styles.css` 三个文件直接放进你的测试仓库：
@@ -70,6 +70,8 @@ cp main.js manifest.json styles.css \
 ```
 
 然后重新加载 Obsidian（或使用“重新加载应用”命令）。
+
+> **1.9.2 名称更正**：Obsidian Community 要求 `manifest.json` 的 `name` 使用 Basic Latin 字符，因此 1.9.2 起插件展示名为 **Video Side Notes**（`id` 仍为 `video-side-notes`）；中文说明和界面文案中的“视频旁注”保留。
 
 > **从 1.9.0 及更早版本升级**：Obsidian Community 不接受旧插件 ID `video-notes-obsidian`，自 1.9.1 起插件 ID 为 `video-side-notes`；仓库地址仍为 <https://github.com/leeruolin/video-notes-obsidian>。请把 `.obsidian/plugins/video-notes-obsidian/` 文件夹重命名为 `video-side-notes`，其中的 `data.json` 会保留原有设置、收藏和学习记录，然后重新加载 Obsidian 并启用插件。
 
@@ -341,7 +343,7 @@ main.js       构建产物（发布时需要）
 发布包在 `release/` 下：
 
 - `release/video-side-notes/`：可直接复制的插件文件夹。
-- `release/video-side-notes-1.9.1.zip`：便于传输和安装的压缩包。
+- `release/video-side-notes-1.9.2.zip`：便于传输和安装的压缩包。
 
 ## 故障排查
 
@@ -351,8 +353,8 @@ main.js       构建产物（发布时需要）
 - **点击时间戳打开了浏览器而不是跳转**：确认是在阅读视图点击、链接由插件当前版本生成，并且链接带有可识别的时间参数（`t=`、YouTube 的 `start=`，或 `#t=`）。
 - **截图插入失败 / 没有看到图片**：确认视频正在侧栏中且画面可见，并先把编辑光标放到一篇 Markdown 笔记里。截图文件放在设置指定的文件夹（默认 `视频截图/`）；如果图谱里还没显示，请等 Obsidian 刷新文件列表。
 - **切换侧栏后视频重新加载**：这是 Obsidian 重新挂载内嵌网页的正常现象；插件会恢复刚才的进度和播放状态。如果取不到进度，请先让视频开始播放一下再切换。
-- **看不到页面收藏菜单**：确认插件已是 1.9.1 并重新加载了 Obsidian；先打开一个网页，星标按钮才会可用。点击的是网址栏里的书签图标，不是页面标题栏里的星标。
-- **点了星标，但 Obsidian「书签」页没有出现**：确认核心插件 **书签** 已启用，插件已是 1.9.1 并重新加载了 Obsidian；若书签页一直开着但没刷新，可重新点一次星标。书签页里的同名条目就是当前网页的同步书签。
+- **看不到页面收藏菜单**：确认插件已是 1.9.2 并重新加载了 Obsidian；先打开一个网页，星标按钮才会可用。点击的是网址栏里的书签图标，不是页面标题栏里的星标。
+- **点了星标，但 Obsidian「书签」页没有出现**：确认核心插件 **书签** 已启用，插件已是 1.9.2 并重新加载了 Obsidian；若书签页一直开着但没刷新，可重新点一次星标。书签页里的同名条目就是当前网页的同步书签。
 - **整理后没有看到联网来源**：先确认设置里「整理时联网查证」已开启，并且整理的是你自己写的笔记（不是只有 AI 课件）。Bing 无结果、被限流或页面格式变化时会自动退化为离线整理；引用没有通过逐字校验也会被移除。侧栏状态会显示找到的候选数、采用数或移除条数。
 - **点「撤销整理」没有反应 / 撤错了**：撤销需要一个已打开的 Markdown 笔记，且当前没有正在运行的 AI 任务。它只移除当前笔记最后一个 AI 整理块；连续点会继续移除更早的整理块，不会撤销 AI 课件和学习计划，更不会改你自己的原文。撤销会直接修改当前笔记，请先备份或者确认要撤销。
 - **点学习记录或 AI 按钮后弹出「视频旁注 Pro」**：这是未授权时的正常提示。到 **设置 → 视频旁注 Pro → 输入 Pro 授权码** 粘贴购买时收到的 `VNPRO1...` 授权码并保存；也可以点「管理 Pro 授权码」打开验证窗口后保存。授权码在本地离线校验，不需要联网激活，不绑定设备。输入前后多出的空格或换行会被忽略，但不要改动码中的字符；提示无效时请确认复制完整、没有多复制其他文字，或联系作者重新核对订单。

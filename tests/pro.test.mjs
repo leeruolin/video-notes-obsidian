@@ -90,4 +90,11 @@ describe("release metadata", () => {
 		assert.equal(manifest.version, pkg.version);
 		assert.equal(versions[manifest.version], manifest.minAppVersion);
 	});
+
+	test("the Obsidian plugin name follows the Community naming guidelines", () => {
+		const manifest = readJson("manifest.json");
+		assert.equal(manifest.name, "Video Side Notes");
+		assert.match(manifest.name, /^[A-Za-z0-9 +()\-]+$/, "only Basic Latin letters, spaces and allowed punctuation");
+		assert.ok(!/obsidian|plugin/i.test(manifest.name), "must not include Obsidian or Plugin");
+	});
 });
